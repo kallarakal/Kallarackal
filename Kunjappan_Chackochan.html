@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chackochan KochuKallarackal — Eighth Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History & Tree Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3,
+        .tree-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Family Tree Section */
+        .tree-caption {
+            text-align: center;
+            margin: -8px 0 18px;
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tree-frame {
+            background: #f9f3e6;
+            border: 2px solid rgba(175, 129, 51, 0.55);
+            border-radius: 6px;
+            padding: 14px 10px 10px;
+            box-shadow: inset 0 0 24px rgba(175, 129, 51, 0.08);
+            overflow-x: auto;
+        }
+
+        .family-tree-svg {
+            display: block;
+            width: 100%;
+            min-width: 1120px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .family-tree-svg .tree-line {
+            stroke: #af8133;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .family-tree-svg rect {
+            rx: 8;
+            ry: 8;
+            stroke-width: 2.3;
+        }
+
+        .family-tree-svg .node-male {
+            fill: #eef5fa;
+            stroke: #5d88a4;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-female {
+            fill: #faf0f2;
+            stroke: #bc7585;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-focal {
+            fill: #fdf5e1;
+            stroke: #af8133;
+            stroke-width: 2.8;
+            filter: drop-shadow(0 4px 8px rgba(60, 40, 18, 0.18));
+        }
+
+        .family-tree-svg text {
+            user-select: none;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .parent-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .focal-title {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-sub {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10.4px;
+            font-weight: 600;
+            fill: #5a4029;
+        }
+
+        .family-tree-svg .node-detail {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 9.8px;
+            font-style: italic;
+            fill: #6e5239;
+        }
+
+        .family-tree-svg a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .family-tree-svg a.node-link rect {
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+
+        .family-tree-svg a.node-link:hover rect {
+            filter: brightness(0.95) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            stroke-width: 3.1;
+        }
+
+        .family-tree-svg a.node-link:hover .node-title,
+        .family-tree-svg a.node-link:hover .parent-title {
+            text-decoration: underline;
+            fill: #000000;
+        }
+
+        .tree-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .swatch-male {
+            background: #eef5fa;
+            border: 1.8px solid #5d88a4;
+        }
+
+        .swatch-female {
+            background: #faf0f2;
+            border: 1.8px solid #bc7585;
+        }
+
+        .swatch-focal {
+            background: #fdf5e1;
+            border: 1.8px solid #af8133;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .tree-frame {
+                border-color: #999999 !important;
+                background: #ffffff !important;
+            }
+            .family-tree-svg {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KochuKallarackalHeritageTree.html" class="nav-btn" title="Back to KochuKallarackal Heritage Family Tree">
+                &larr; Heritage Family
+            </a>
+            <a href="ValiyaKunju_Joseph.html" class="nav-btn" title="Read Seventh Generation History">
+                7th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Chackochan KochuKallarackal</h1>
+            <p>Second Son of KochuKallarackal Kunjappan &bull; Eighth Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <a href="#family-tree" class="nav-btn" title="Jump to Family Tree">Family Tree</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Eighth Generation</p>
+                <h2>Chackochan KochuKallarackal</h2>
+                <p class="doc-subtitle">Second Son of KochuKallarackal Kunjappan (Joseph)</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Father</strong> &mdash; KochuKallarackal Kunjappan (Joseph)</span>
+                    <span><strong>Wife</strong> &mdash; Thankamma (Only d/o Thomas, Koothrappalliveettil, Koothrappally)</span>
+                    <span><strong>11 Children</strong> &mdash; Rajan, Ponnachan, Santhamma, James, Sunny, Mathew, Molamma, Aniamma, Rosamma, Alice &amp; Mini</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>ചാക്കോച്ചൻ</h3>
+                </div>
+
+                <div class="prose">
+                    <p>കുഞ്ഞാപ്പൻറ രണ്ടാമത്തെ സന്താനമായ ചാക്കോച്ചൻ, കൂത്രപ്പള്ളിയിൽ കൂത്രപ്പള്ളിവീട്ടിൽ തോമസിൻറെ ഏക പുത്രി തങ്കമ്മയെ വിവാഹം ചെയ്തു. ഇവർക്കു്, രാജൻ, പൊന്നച്ചൻ, ശാന്തമ്മ, ജെയിംസ്, സണ്ണി, മാത്യൂ, മോളാമ്മ, ആനിമ്മ, റോസമ്മ, ആലീസ്, മിനി എന്നിങ്ങനെ 11 സന്താനങ്ങൾ ഉണ്ടായി. ഇവരിൽ മൂത്ത പുത്രൻ പേർഷ്യയിലും, രണ്ടാമത്തെ പുത്രൻ ബാംബേയിലും ജോലി നോക്കുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Chackochan KochuKallarackal &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Chackochan (eighth generation), the second son of Kunjappan (Joseph), married Thankamma, the only daughter of Thomas of Koothrappalliveettil in Koothrappally. Eleven children were born to them: Rajan, Ponnachan, Santhamma, James, Sunny, Mathew, Molamma, Aniamma, Rosamma, Alice, and Mini. Among them, the eldest son works in the Persian Gulf (Persia), and the second son works in Bombay.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- Family Tree of Chackochan KochuKallarackal -->
+            <section id="family-tree" class="history-section tree-section" lang="en">
+                <div class="section-heading">
+                    <h3>Family Tree of Chackochan KochuKallarackal</h3>
+                </div>
+                <p class="tree-caption">Father above &bull; Chackochan in the center &bull; Eleven children below (click any linked box to open its page)</p>
+
+                <div class="tree-frame">
+                    <svg class="family-tree-svg" viewBox="0 0 1404 416" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Family Tree of Chackochan KochuKallarackal, son of KochuKallarackal Kunjappan">
+                        <!-- Subtle Travancore Watermark -->
+                        <g opacity="0.12" pointer-events="none">
+                            <path d="M 70 115 Q 702 30 1334 115" stroke="#af8133" stroke-width="2.2" fill="none" />
+                            <path d="M 70 124 Q 702 39 1334 124" stroke="#af8133" stroke-width="1.2" stroke-dasharray="5,4" fill="none" />
+                            <g transform="translate(702, 398)">
+                                <path d="M -260 0 L 260 0" stroke="#b8860b" stroke-width="1.6" />
+                                <path d="M -175 6 L 175 6" stroke="#b8860b" stroke-width="1" />
+                                <circle cx="0" cy="0" r="4" fill="#b8860b" />
+                                <circle cx="-120" cy="0" r="2.5" fill="#b8860b" />
+                                <circle cx="120" cy="0" r="2.5" fill="#b8860b" />
+                            </g>
+                        </g>
+
+                        <!-- Connecting Lines -->
+                        <!-- Father to Chackochan -->
+                        <line x1="702" y1="86" x2="702" y2="132" class="tree-line" />
+                        <!-- Chackochan down to children bar -->
+                        <line x1="702" y1="210" x2="702" y2="254" class="tree-line" />
+                        <!-- Horizontal distribution bar across all 11 children -->
+                        <line x1="82" y1="254" x2="1322" y2="254" class="tree-line" />
+                        <!-- Vertical drops to each of the 11 children -->
+                        <line x1="82" y1="254" x2="82" y2="294" class="tree-line" />
+                        <line x1="206" y1="254" x2="206" y2="294" class="tree-line" />
+                        <line x1="330" y1="254" x2="330" y2="294" class="tree-line" />
+                        <line x1="454" y1="254" x2="454" y2="294" class="tree-line" />
+                        <line x1="578" y1="254" x2="578" y2="294" class="tree-line" />
+                        <line x1="702" y1="254" x2="702" y2="294" class="tree-line" />
+                        <line x1="826" y1="254" x2="826" y2="294" class="tree-line" />
+                        <line x1="950" y1="254" x2="950" y2="294" class="tree-line" />
+                        <line x1="1074" y1="254" x2="1074" y2="294" class="tree-line" />
+                        <line x1="1198" y1="254" x2="1198" y2="294" class="tree-line" />
+                        <line x1="1322" y1="254" x2="1322" y2="294" class="tree-line" />
+
+                        <!-- Top Node: Father (KochuKallarackal Kunjappan / Joseph) -->
+                        <g>
+                            <a class="node-link" href="ValiyaKunju_Joseph.html" xlink:href="ValiyaKunju_Joseph.html" title="Open KochuKallarackal Kunjappan (Joseph)">
+                                <rect x="517" y="24" width="370" height="62" class="node-male" />
+                                <text x="702" y="51" text-anchor="middle" class="parent-title">KochuKallarackal Kunjappan (Joseph)</text>
+                                <text x="702" y="70" text-anchor="middle" class="node-sub">d. 1948 &bull; 7th Generation (Father)</text>
+                            </a>
+                        </g>
+
+                        <!-- Middle Node: Chackochan KochuKallarackal (Focal Person) -->
+                        <g>
+                            <rect x="442" y="132" width="520" height="78" class="node-focal" />
+                            <text x="702" y="158" text-anchor="middle" class="focal-title">Chackochan KochuKallarackal</text>
+                            <text x="702" y="177" text-anchor="middle" class="node-sub">Second Son of KochuKallarackal Kunjappan &bull; 8th Generation</text>
+                            <text x="702" y="196" text-anchor="middle" class="node-detail">m. Thankamma (d/o Thomas, Koothrappalliveettil, Koothrappally)</text>
+                        </g>
+
+                        <!-- Bottom Nodes: 11 Children of Chackochan (Linked to Under Construction pages) -->
+                        <!-- 1. Rajan -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Rajan.html" xlink:href="Chackochan_Rajan.html" title="Open Rajan — Under Construction">
+                                <rect x="26" y="294" width="112" height="84" class="node-male" />
+                                <text x="82" y="322" text-anchor="middle" class="node-title">Rajan</text>
+                                <text x="82" y="341" text-anchor="middle" class="node-sub">1st Child (1st Son)</text>
+                                <text x="82" y="358" text-anchor="middle" class="node-detail">Persia</text>
+                            </a>
+                        </g>
+
+                        <!-- 2. Ponnachan -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Ponnachan.html" xlink:href="Chackochan_Ponnachan.html" title="Open Ponnachan — Under Construction">
+                                <rect x="150" y="294" width="112" height="84" class="node-male" />
+                                <text x="206" y="322" text-anchor="middle" class="node-title">Ponnachan</text>
+                                <text x="206" y="341" text-anchor="middle" class="node-sub">2nd Child (2nd Son)</text>
+                                <text x="206" y="358" text-anchor="middle" class="node-detail">Bombay</text>
+                            </a>
+                        </g>
+
+                        <!-- 3. Santhamma -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Santhamma.html" xlink:href="Chackochan_Santhamma.html" title="Open Santhamma — Under Construction">
+                                <rect x="274" y="294" width="112" height="84" class="node-female" />
+                                <text x="330" y="322" text-anchor="middle" class="node-title">Santhamma</text>
+                                <text x="330" y="341" text-anchor="middle" class="node-sub">3rd Child</text>
+                                <text x="330" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 4. James -->
+                        <g>
+                            <a class="node-link" href="Chackochan_James.html" xlink:href="Chackochan_James.html" title="Open James — Under Construction">
+                                <rect x="398" y="294" width="112" height="84" class="node-male" />
+                                <text x="454" y="322" text-anchor="middle" class="node-title">James</text>
+                                <text x="454" y="341" text-anchor="middle" class="node-sub">4th Child</text>
+                                <text x="454" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 5. Sunny -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Sunny.html" xlink:href="Chackochan_Sunny.html" title="Open Sunny — Under Construction">
+                                <rect x="522" y="294" width="112" height="84" class="node-male" />
+                                <text x="578" y="322" text-anchor="middle" class="node-title">Sunny</text>
+                                <text x="578" y="341" text-anchor="middle" class="node-sub">5th Child</text>
+                                <text x="578" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 6. Mathew -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Mathew.html" xlink:href="Chackochan_Mathew.html" title="Open Mathew — Under Construction">
+                                <rect x="646" y="294" width="112" height="84" class="node-male" />
+                                <text x="702" y="322" text-anchor="middle" class="node-title">Mathew</text>
+                                <text x="702" y="341" text-anchor="middle" class="node-sub">6th Child</text>
+                                <text x="702" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 7. Molamma -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Molamma.html" xlink:href="Chackochan_Molamma.html" title="Open Molamma — Under Construction">
+                                <rect x="770" y="294" width="112" height="84" class="node-female" />
+                                <text x="826" y="322" text-anchor="middle" class="node-title">Molamma</text>
+                                <text x="826" y="341" text-anchor="middle" class="node-sub">7th Child</text>
+                                <text x="826" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 8. Aniamma -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Aniamma.html" xlink:href="Chackochan_Aniamma.html" title="Open Aniamma — Under Construction">
+                                <rect x="894" y="294" width="112" height="84" class="node-female" />
+                                <text x="950" y="322" text-anchor="middle" class="node-title">Aniamma</text>
+                                <text x="950" y="341" text-anchor="middle" class="node-sub">8th Child</text>
+                                <text x="950" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 9. Rosamma -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Rosamma.html" xlink:href="Chackochan_Rosamma.html" title="Open Rosamma — Under Construction">
+                                <rect x="1018" y="294" width="112" height="84" class="node-female" />
+                                <text x="1074" y="322" text-anchor="middle" class="node-title">Rosamma</text>
+                                <text x="1074" y="341" text-anchor="middle" class="node-sub">9th Child</text>
+                                <text x="1074" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 10. Alice -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Alice.html" xlink:href="Chackochan_Alice.html" title="Open Alice — Under Construction">
+                                <rect x="1142" y="294" width="112" height="84" class="node-female" />
+                                <text x="1198" y="322" text-anchor="middle" class="node-title">Alice</text>
+                                <text x="1198" y="341" text-anchor="middle" class="node-sub">10th Child</text>
+                                <text x="1198" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+
+                        <!-- 11. Mini -->
+                        <g>
+                            <a class="node-link" href="Chackochan_Mini.html" xlink:href="Chackochan_Mini.html" title="Open Mini — Under Construction">
+                                <rect x="1266" y="294" width="112" height="84" class="node-female" />
+                                <text x="1322" y="322" text-anchor="middle" class="node-title">Mini</text>
+                                <text x="1322" y="341" text-anchor="middle" class="node-sub">11th Child</text>
+                                <text x="1322" y="358" text-anchor="middle" class="node-detail">9th Generation</text>
+                            </a>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-focal"></span>Current Page</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-male"></span>Male Member</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-female"></span>Female Member</span>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="ValiyaKunju_Joseph.html" class="footer-link">&larr; 7th Generation (KochuKallarackal Kunjappan)</a>
+                    <a href="KochuKallarackalHeritageTree.html" class="footer-link">Return to Heritage Family Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
