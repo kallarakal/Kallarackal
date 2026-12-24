@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Generation Family Tree - Travancore Heritage Theme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        padding: 54px 20px 30px;
+        min-height: 100vh;
+    }
+    .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 5px 24px;
+        min-height: 44px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-left {
+        grid-column: 1;
+    }
+    .nav-title {
+        grid-column: 2;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .nav-title h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: 0.2px;
+        text-align: center;
+    }
+    .nav-title p {
+        margin: 1px 0 0;
+        font-size: 11px;
+        line-height: 1.2;
+        opacity: 0.85;
+        text-align: center;
+    }
+    .nav-controls {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .tool-btn {
+        height: 28px;
+        min-width: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+    .fit-btn, .print-btn { padding: 0 10px; font-size: 11.5px; }
+    .v-line { width: 1px; height: 16px; margin: 0 3px; }
+    .zoom-text { font-size: 12px; font-weight: 600; min-width: 44px; text-align: center; }
+
+    .tree-scroll-wrapper {
+        width: 100%;
+        max-width: 1700px;
+        margin: 0 auto;
+        overflow: auto;
+        padding: 10px 5px 30px;
+        display: flex;
+        justify-content: center;
+    }
+    .tree-container {
+        display: block;
+        margin: 0 auto;
+        transform-origin: top center;
+        transition: transform 0.2s ease;
+        height: auto !important;
+    }
+    rect { stroke-width: 2.5; rx: 8; ry: 8; }
+    text { font-weight: 600; font-size: 14px; user-select: none; }
+    text.root-text { font-size: 13px; font-weight: 700; }
+    text.compact-text { font-size: 11px; font-weight: 700; }
+    line { stroke-width: 2.5; }
+
+    @media print {
+        .top-nav { display: none !important; }
+        body { padding: 0 !important; background: white !important; }
+        .tree-scroll-wrapper { overflow: visible !important; }
+        .tree-container { transform: none !important; box-shadow: none !important; }
+    }
+
+        body {
+            background: #1f1610;
+            background-image: radial-gradient(ellipse at 50% 20%, #2e2017 0%, #1a120d 80%, #0d0805 100%);
+            color: #f7eedc;
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+        .top-nav {
+            background: rgba(31, 22, 16, 0.88);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+        .nav-title h2 { font-family: 'Cinzel', serif; color: #edd18c; letter-spacing: 0.5px; }
+        .nav-title p { color: #c9b183; font-family: 'Lora', serif; font-style: italic; }
+        .tool-btn {
+            background: #2a1b12;
+            border: 1px solid #af8133;
+            color: #f0dbaf;
+        }
+        .tool-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+        }
+        .v-line { background: rgba(175, 129, 51, 0.4); }
+        .zoom-text { color: #edd18c; }
+        .tree-container {
+            background: #fbf7ee;
+            border: 4px solid #b38938;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            border-radius: 6px;
+        }
+        .tree-container line {
+            stroke: #af8133 !important;
+            stroke-width: 2.7;
+        }
+        .tree-container rect[fill="#e3f2fd"] {
+            fill: #eef5fa !important;
+            stroke: #5d88a4 !important;
+            filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.15));
+        }
+        .tree-container rect[fill="#fce4ec"] {
+            fill: #faf0f2 !important;
+            stroke: #bc7585 !important;
+            filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.15));
+        }
+        .tree-container text {
+            fill: #2c1a0c !important;
+        }
+    
+        a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a.node-link rect {
+            cursor: pointer;
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+        a.node-link:hover rect {
+            filter: brightness(0.96) drop-shadow(0 4px 8px rgba(0,0,0,0.18)) !important;
+            stroke-width: 3.2 !important;
+        }
+        a.node-link text {
+            cursor: pointer;
+            transition: fill 0.2s ease;
+        }
+        a.node-link:hover text {
+            text-decoration: underline;
+            fill: #000000 !important;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="top-nav">
+        <div class="nav-left"></div>
+        <div class="nav-title">
+            <h2>Kanjirapally, Kallarakal, Family Tree</h2>
+            
+        </div>
+        <div class="nav-controls">
+            <button class="tool-btn" onclick="changeZoom(-0.1)" title="Zoom Out">−</button>
+            <span class="zoom-text" id="zoomLevel">100%</span>
+            <button class="tool-btn" onclick="changeZoom(0.1)" title="Zoom In">+</button>
+            <button class="tool-btn" onclick="resetZoom()" title="Original Size">1:1</button>
+            <button class="tool-btn fit-btn" onclick="fitWidth()" title="Fit to Screen Width">Fit Width</button>
+            <div class="v-line"></div>
+            <button class="tool-btn print-btn" onclick="window.print()" title="Print or Save as PDF">🖨️ Print</button>
+        </div>
+    </div>
+    
+    <div class="tree-scroll-wrapper" id="scrollWrapper">
+        <svg id="familySvg" class="tree-container" width="1060" height="530" viewBox="0 0 1060 530" preserveAspectRatio="xMidYMin meet">
+            
+    <g class="watermark-travancore" opacity="0.18" pointer-events="none" user-select="none">
+        <path d="M 60 180 Q 530 60 1000 180" stroke="#af8133" stroke-width="3" fill="none"/>
+        <path d="M 60 192 Q 530 72 1000 192" stroke="#af8133" stroke-width="1.5" stroke-dasharray="6,4" fill="none"/>
+        
+        <g transform="translate(530, 310) scale(1.1)">
+            <path d="M -60 40 C -40 25, -20 35, 0 45 C 20 35, 40 25, 60 40 C 40 55, -40 55, -60 40 Z" fill="#b8860b"/>
+            <path d="M -45 42 C -30 20, 0 25, 0 45 C 0 25, 30 20, 45 42 Z" fill="#cfa02c"/>
+            <rect x="-7" y="-70" width="14" height="105" rx="3" fill="#b8860b"/>
+            <rect x="-42" y="-45" width="84" height="14" rx="3" fill="#b8860b"/>
+            <circle cx="0" cy="-73" r="7" fill="#cfa02c"/>
+            <circle cx="-45" cy="-38" r="7" fill="#cfa02c"/>
+            <circle cx="45" cy="-38" r="7" fill="#cfa02c"/>
+            <circle cx="0" cy="-15" r="70" fill="none" stroke="#af8133" stroke-width="1.5" stroke-dasharray="4,6"/>
+        </g>
+        <g transform="translate(530, 495)">
+            <path d="M -220 0 L 220 0" stroke="#b8860b" stroke-width="2"/>
+            <path d="M -160 8 L 160 8" stroke="#b8860b" stroke-width="1"/>
+            <circle cx="0" cy="0" r="5" fill="#b8860b"/>
+            <circle cx="-100" cy="0" r="3" fill="#b8860b"/>
+            <circle cx="100" cy="0" r="3" fill="#b8860b"/>
+        </g>
+    </g>
+
+            <line x1="530" y1="105" x2="530" y2="150" />
+            <line x1="530" y1="203" x2="530" y2="270" />
+            <line x1="530" y1="323" x2="530" y2="365" />
+            <line x1="200" y1="365" x2="860" y2="365" />
+            <line x1="200" y1="365" x2="200" y2="395" />
+            <line x1="365" y1="365" x2="365" y2="395" />
+            <line x1="530" y1="365" x2="530" y2="395" />
+            <line x1="695" y1="365" x2="695" y2="395" />
+            <line x1="860" y1="365" x2="860" y2="395" />
+            <g>
+                <a class="node-link" href="Kallarackal_Mathai_and_Daughter_of_Ittiavirah.html" xlink:href="Kallarackal_Mathai_and_Daughter_of_Ittiavirah.html" title="Open Aruvithura Kallarackal Mathai & Daughter of Ittiavirah">
+                    <rect x="280" y="25" width="500" height="80" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="root-text" x="530.0" y="62.0" text-anchor="middle">Kanjirapally Naduvile ValiyaVeettil Ittiavirah's second daughter</text>
+                <text class="root-text" x="530.0" y="77.0" text-anchor="middle">Aruvithura Kallarackal Varkey's son Mathai</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="Kanjirapally_Kallarackal_Ittiavirah.html" xlink:href="Kanjirapally_Kallarackal_Ittiavirah.html" title="Open Kanjirapally Kallarackal Ittiavirah">
+                    <rect x="390" y="150" width="280" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text x="530.0" y="181.5" text-anchor="middle">Kanjirapally Kallarackal Ittiavirah</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="Mathai_and_Mariya_Mukkatt.html" xlink:href="Mathai_and_Mariya_Mukkatt.html" title="Open Mathai & Mariya Mukkatt">
+                    <rect x="430" y="270" width="200" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text x="530.0" y="301.5" text-anchor="middle">Mathai & Mariya Mukkatt</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="ValiyaKallarakal_Ittiavirah.html" xlink:href="ValiyaKallarakal_Ittiavirah.html" title="Open ValiyaKallarakal Ittiavirah">
+                    <rect x="125" y="395" width="150" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="compact-text" x="200.0" y="418.5" text-anchor="middle">ValiyaKallarakal</text>
+                <text class="compact-text" x="200.0" y="433.5" text-anchor="middle">Ittiavirah</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="KochuKallarackal_Kunjacko.html" xlink:href="KochuKallarackal_Kunjacko.html" title="Open KochuKallarackal Kunjacko">
+                    <rect x="290" y="395" width="150" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="compact-text" x="365.0" y="418.5" text-anchor="middle">KochuKallarackal</text>
+                <text class="compact-text" x="365.0" y="433.5" text-anchor="middle">Kunjacko</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="Fr_Kuruvila.html" xlink:href="Fr_Kuruvila.html" title="Open Kuruvila (Priest)">
+                    <rect x="455" y="395" width="150" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="compact-text" x="530.0" y="418.5" text-anchor="middle">Kuruvila</text>
+                <text class="compact-text" x="530.0" y="433.5" text-anchor="middle">(priest)</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="Mathai_Shooting_Accident.html" xlink:href="Mathai_Shooting_Accident.html" title="Open Mathai (Shooting Accident)">
+                    <rect x="620" y="395" width="150" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="compact-text" x="695.0" y="414" text-anchor="middle">Mathai</text>
+                <text class="compact-text" x="695.0" y="427" text-anchor="middle">(died in a shooting</text>
+                <text class="compact-text" x="695.0" y="440" text-anchor="middle">accident)</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="Pazhaya_Kallarackal_KunjuVarkey.html" xlink:href="Pazhaya_Kallarackal_KunjuVarkey.html" title="Open Pazhaya Kallarackal KunjuVarkey">
+                    <rect x="785" y="395" width="150" height="53" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="compact-text" x="860.0" y="414" text-anchor="middle">Pazhaya</text>
+                <text class="compact-text" x="860.0" y="427" text-anchor="middle">Kallarackal</text>
+                <text class="compact-text" x="860.0" y="440" text-anchor="middle">KunjuVarkey</text>
+                </a>
+            </g>
+        </svg>
+    </div>
+    
+    <script>
+        let currentZoom = 1.0;
+        const svgElement = document.getElementById('familySvg');
+        const zoomDisplay = document.getElementById('zoomLevel');
+        const scrollWrapper = document.getElementById('scrollWrapper');
+
+        function applyZoom() {
+            svgElement.style.transform = `scale(${currentZoom})`;
+            zoomDisplay.textContent = Math.round(currentZoom * 100) + '%';
+        }
+        function changeZoom(delta) {
+            currentZoom = Math.min(2.0, Math.max(0.35, currentZoom + delta));
+            applyZoom();
+        }
+        function resetZoom() {
+            currentZoom = 1.0;
+            applyZoom();
+        }
+        function fitWidth() {
+            const availableWidth = scrollWrapper.clientWidth - 40;
+            currentZoom = Math.max(0.35, Math.min(1.0, availableWidth / 1060));
+            applyZoom();
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth < 1110) {
+                fitWidth();
+            }
+        });
+    </script>
+
+</body>
+</html>
