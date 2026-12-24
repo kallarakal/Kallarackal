@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeli / Elikutty (Daughter of Ittiavirah KochuKallarackal) — Seventh Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KochuKallarackalHeritageTree.html" class="nav-btn" title="Back to KochuKallarackal Heritage Family Tree">
+                &larr; Heritage Family
+            </a>
+            <a href="KochuKallarackalOuseph_Ittiavirah.html" class="nav-btn" title="Read Sixth Generation History">
+                6th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Aeli (Elikutty)</h1>
+            <p>Daughter of Ittiavirah KochuKallarackal &bull; Seventh Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Seventh Generation</p>
+                <h2>Aeli (Elikutty)</h2>
+                <p class="doc-subtitle">Third Daughter of Ittiavirah KochuKallarackal &amp; Eliamma &bull; Changanassery</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Father</strong> &mdash; Ittiavirah KochuKallarackal (6th Generation)</span>
+                    <span><strong>Husband</strong> &mdash; Kuncheria (s/o Purackal Kora, Pulinkunnu)</span>
+                    <span><strong>Residence</strong> &mdash; Changanassery</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>ഏലി (ഏലിക്കുട്ടി)</h3>
+                </div>
+
+                <div class="prose">
+                    <p>മൂന്നാമത്തെ പുത്രിയായ ഏലിക്കുട്ടിയെ, പുളിങ്കുന്നിൽ പുരയ്ക്കൽ കോരയുടെ പുത്രൻ കുഞ്ചെറിയാ വിവാഹം ചെയ്തു. ഇപ്പോൾ ചങ്ങനാശേരിയിൽ താമസിക്കുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Aeli (Elikutty) &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Aeli (Elikutty) (seventh generation), the third daughter of Ittiavirah KochuKallarackal and Eliamma, was married to Kuncheria, son of Purackal Kora of Pulinkunnu. They currently reside in Changanassery.</p>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="KochuKallarackalOuseph_Ittiavirah.html" class="footer-link">&larr; 6th Generation (Ittiavirah KochuKallarackal)</a>
+                    <a href="KochuKallarackalHeritageTree.html" class="footer-link">Return to Heritage Family Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>

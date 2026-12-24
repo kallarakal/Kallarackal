@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph / Ouseph (Kunjappan) KochuKallarackal — Seventh Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History & Tree Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3,
+        .tree-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Family Tree Section */
+        .tree-caption {
+            text-align: center;
+            margin: -8px 0 18px;
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tree-frame {
+            background: #f9f3e6;
+            border: 2px solid rgba(175, 129, 51, 0.55);
+            border-radius: 6px;
+            padding: 14px 10px 10px;
+            box-shadow: inset 0 0 24px rgba(175, 129, 51, 0.08);
+            overflow-x: auto;
+        }
+
+        .family-tree-svg {
+            display: block;
+            width: 100%;
+            min-width: 780px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .family-tree-svg .tree-line {
+            stroke: #af8133;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .family-tree-svg rect {
+            rx: 8;
+            ry: 8;
+            stroke-width: 2.3;
+        }
+
+        .family-tree-svg .node-male {
+            fill: #eef5fa;
+            stroke: #5d88a4;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-female {
+            fill: #faf0f2;
+            stroke: #bc7585;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-focal {
+            fill: #fdf5e1;
+            stroke: #af8133;
+            stroke-width: 2.8;
+            filter: drop-shadow(0 4px 8px rgba(60, 40, 18, 0.18));
+        }
+
+        .family-tree-svg text {
+            user-select: none;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 13.2px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .parent-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .focal-title {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-sub {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10.6px;
+            font-weight: 600;
+            fill: #5a4029;
+        }
+
+        .family-tree-svg .node-detail {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10px;
+            font-style: italic;
+            fill: #6e5239;
+        }
+
+        .family-tree-svg a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .family-tree-svg a.node-link rect {
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+
+        .family-tree-svg a.node-link:hover rect {
+            filter: brightness(0.95) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            stroke-width: 3.1;
+        }
+
+        .family-tree-svg a.node-link:hover .node-title,
+        .family-tree-svg a.node-link:hover .parent-title {
+            text-decoration: underline;
+            fill: #000000;
+        }
+
+        .tree-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .swatch-male {
+            background: #eef5fa;
+            border: 1.8px solid #5d88a4;
+        }
+
+        .swatch-female {
+            background: #faf0f2;
+            border: 1.8px solid #bc7585;
+        }
+
+        .swatch-focal {
+            background: #fdf5e1;
+            border: 1.8px solid #af8133;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .tree-frame {
+                border-color: #999999 !important;
+                background: #ffffff !important;
+            }
+            .family-tree-svg {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KochuKallarackalHeritageTree.html" class="nav-btn" title="Back to KochuKallarackal Heritage Family Tree">
+                &larr; Heritage Family
+            </a>
+            <a href="KochuKallarackalOuseph_Ittiavirah.html" class="nav-btn" title="Read Sixth Generation History">
+                6th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Joseph (Kunjappan) KochuKallarackal</h1>
+            <p>First Son of Ittiavirah KochuKallarackal &bull; Seventh Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <a href="#family-tree" class="nav-btn" title="Jump to Family Tree">Family Tree</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Seventh Generation</p>
+                <h2>Joseph / Ouseph (Kunjappan) KochuKallarackal</h2>
+                <p class="doc-subtitle">First Son of Ittiavirah KochuKallarackal &amp; Eli &bull; Near Kanjirapally Church</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Wife</strong> &mdash; Eli (Kalarickal, Idinjillam)</span>
+                    <span><strong>Public Roles</strong> &mdash; Trustee, Kanjirapally Church &bull; 3-Term President, Kanjirapally Service Co-op Bank</span>
+                    <span><strong>5 Children</strong> &mdash; Baby (Abraham), George, Ouseppachan, Alice &amp; Sheeba</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>കുഞ്ഞപ്പൻ</h3>
+                </div>
+
+                <div class="prose">
+                    <p>ഇട്ടിയവിരായുടെ ആദ്യപുത്രനായ ജോസഫ് (കുഞ്ഞപ്പൻ) ഇടിഞ്ഞില്ലത്തു കളരിക്കൽ ഏലിയെ വിവാഹം ചെയ്തു. ഇവർക്കു് ബേബി (ഏബ്രാഹം), ജോർജ്ജ്, ഔസേപ്പച്ചൻ, ആലീസ്സ്, ഷീബാ എന്നിങ്ങനെ 5 സന്താനങ്ങളുണ്ടായി. ഇവർ കഞ്ഞിരപ്പള്ളി പള്ളിക്കു സമീപം താമസിക്കുന്നു. ജോസഫ് സ്ഥലത്ത് ഒരു പൊതുക്കാരൃപ്രസക്തനും, ഇപ്പോൾ കാഞ്ഞിരപ്പള്ളി പള്ളിയുടെ ട്രസ്റ്റിയും, കാഞ്ഞിരപ്പള്ളി സർവിസ്കോഓപ്പറേററീവ് ബാങ്കിൻറെ പ്രസിഡണ്ടു പദവി മൂന്നു പ്രാവശ്യം അലങ്കരിച്ചിട്ടുള്ള വ്യക്തിയുമാണു്.</p>
+
+                    <p>ഇദ്ദേഹത്തിൻറെ മൂത്ത പുത്രൻ ബേബി പാലാ കട്ടക്കയം ചാക്കോ തോമസിന്റെ പുത്രി വത്സമ്മയെ 1970 സെപ്തംബറിൽ വിവാഹം ചെയ്തു. ഇവർക്കു് ജോസ് എന്നൊരു സന്താനവുമുണ്ടു്.</p>
+
+                    <p>കുഞ്ഞപ്പൻറെ രണ്ടാമത്തെ പുത്രൻ ജോർജ് വായ്പൂരു് കുത്തുകല്ലങ്കൽ അഡ്വക്കേറ്റു് പീലിപ്പോസിന്റെ മകൾ ഹിൽസിയേ, 1973 ഏപ്രിൽ 15-നു് വിവാഹം ചെയ്തു. ഇവർക്കു് ജോസഫ് എന്നൊരു സന്താനവും ഉണ്ടായി. ഇപ്പോൾ ജോജ്ജ് ആഫ്രിക്കയിൽ സാംബിയായിൽ ഒരു ഉദ്യോഗസ്ഥനാണ്.</p>
+
+                    <p>കുഞ്ഞപ്പൻറ ആദ്യപുത്രിയായ ആലീസ്സ് 1946 ജൂലൈ 15-ന് ജനിച്ചു. വിദ്യാഭ്യാസാനന്തരം പാലാ കട്ടക്കയം ചാക്കോയുടെ പുത്രൻ ജോർജിനേക്കൊണ്ടു് വിവാഹം ചെയ്യിപ്പിച്ചു.</p>
+
+                    <p>അടുത്ത സന്താനമായ ഔസേപ്പച്ചൻ 1949 ഏപ്രിൽ 30-ാം തീയതി ജനിച്ചു. ഇദ്ദേഹം ഇപ്പോൾ ഡൽഹിയിൽ Ph.D. യ്ക്കു പഠിക്കുന്നു. 2-ാമത്തെ പുത്രിയായ ഷീബാ 1961 ജനുവരി 31നു ജനിച്ചു. ഇപ്പോൾ വിദ്യാഭ്യാസം നടത്തുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Joseph (Kunjappan) KochuKallarackal &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Joseph (Kunjappan) (seventh generation), the eldest son of Ittiavirah KochuKallarackal, married Eli of the Kalarickal family in Idinjillam. They had five children: Baby (Abraham), George, Ouseppachan, Alice, and Sheeba. They reside near the Kanjirapally church. Joseph is a prominent public figure in the area, currently serves as a trustee of the Kanjirapally church, and has held the office of President of the Kanjirapally Service Co-operative Bank three times.</p>
+
+                    <p>His eldest son, Baby (Abraham), married Valsamma, daughter of Kattakkayam Chacko Thomas of Pala, in September 1970. They have a child named Jose.</p>
+
+                    <p>Kunjappan&rsquo;s second son, George, married Hilsy, daughter of Advocate Philipose of Kuthukallunkal, Vaipur, on April 15, 1973. They have a child named Joseph. George is currently employed as an officer in Zambia, Africa.</p>
+
+                    <p>Kunjappan&rsquo;s eldest daughter, Alice, was born on July 15, 1946. After completing her education, she was married to George, son of Kattakkayam Chacko of Pala.</p>
+
+                    <p>The next child, Ouseppachan, was born on April 30, 1949, and is currently pursuing his Ph.D. in Delhi. The second daughter, Sheeba, was born on January 31, 1961, and is currently pursuing her studies.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- Family Tree of Joseph (Kunjappan) -->
+            <section id="family-tree" class="history-section tree-section" lang="en">
+                <div class="section-heading">
+                    <h3>Family Tree of Joseph (Kunjappan)</h3>
+                </div>
+                <p class="tree-caption">Father above &bull; Joseph (Kunjappan) in the center &bull; Five children below (click any linked box to open its page)</p>
+
+                <div class="tree-frame">
+                    <svg class="family-tree-svg" viewBox="0 0 920 416" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Family Tree of Joseph (Kunjappan), son of Ittiavirah KochuKallarackal">
+                        <!-- Subtle Travancore Watermark -->
+                        <g opacity="0.12" pointer-events="none">
+                            <path d="M 60 115 Q 460 30 860 115" stroke="#af8133" stroke-width="2.2" fill="none" />
+                            <path d="M 60 124 Q 460 39 860 124" stroke="#af8133" stroke-width="1.2" stroke-dasharray="5,4" fill="none" />
+                            <g transform="translate(460, 398)">
+                                <path d="M -220 0 L 220 0" stroke="#b8860b" stroke-width="1.6" />
+                                <path d="M -140 6 L 140 6" stroke="#b8860b" stroke-width="1" />
+                                <circle cx="0" cy="0" r="4" fill="#b8860b" />
+                                <circle cx="-100" cy="0" r="2.5" fill="#b8860b" />
+                                <circle cx="100" cy="0" r="2.5" fill="#b8860b" />
+                            </g>
+                        </g>
+
+                        <!-- Connecting Lines -->
+                        <!-- Father to Joseph (Kunjappan) -->
+                        <line x1="460" y1="86" x2="460" y2="132" class="tree-line" />
+                        <!-- Joseph (Kunjappan) down to children bar -->
+                        <line x1="460" y1="210" x2="460" y2="254" class="tree-line" />
+                        <!-- Horizontal distribution bar across all 5 children -->
+                        <line x1="116" y1="254" x2="804" y2="254" class="tree-line" />
+                        <!-- Vertical drops to each of the 5 children -->
+                        <line x1="116" y1="254" x2="116" y2="294" class="tree-line" />
+                        <line x1="288" y1="254" x2="288" y2="294" class="tree-line" />
+                        <line x1="460" y1="254" x2="460" y2="294" class="tree-line" />
+                        <line x1="632" y1="254" x2="632" y2="294" class="tree-line" />
+                        <line x1="804" y1="254" x2="804" y2="294" class="tree-line" />
+
+                        <!-- Top Node: Father (Ittiavirah KochuKallarackal) -->
+                        <g>
+                            <a class="node-link" href="KochuKallarackalOuseph_Ittiavirah.html" xlink:href="KochuKallarackalOuseph_Ittiavirah.html" title="Open Ittiavirah KochuKallarackal">
+                                <rect x="285" y="24" width="350" height="62" class="node-male" />
+                                <text x="460" y="51" text-anchor="middle" class="parent-title">Ittiavirah KochuKallarackal</text>
+                                <text x="460" y="70" text-anchor="middle" class="node-sub">6th Generation (Father)</text>
+                            </a>
+                        </g>
+
+                        <!-- Middle Node: Joseph (Kunjappan) (Focal Person) -->
+                        <g>
+                            <rect x="190" y="132" width="540" height="78" class="node-focal" />
+                            <text x="460" y="158" text-anchor="middle" class="focal-title">Joseph (Kunjappan) KochuKallarackal</text>
+                            <text x="460" y="177" text-anchor="middle" class="node-sub">7th Generation (First Son of Ittiavirah)</text>
+                            <text x="460" y="196" text-anchor="middle" class="node-detail">m. Eli (Kalarickal, Idinjillam) &bull; Near Kanjirapally Church</text>
+                        </g>
+
+                        <!-- Bottom Nodes: 5 Children of Joseph (Kunjappan) (Linked to Under Construction pages) -->
+                        <!-- 1. Baby (Abraham) -->
+                        <g>
+                            <a class="node-link" href="IttiavirahKunjappan_Baby.html" xlink:href="IttiavirahKunjappan_Baby.html" title="Open Baby (Abraham) — Under Construction">
+                                <rect x="38" y="294" width="156" height="84" class="node-male" />
+                                <text x="116" y="322" text-anchor="middle" class="node-title">Baby (Abraham)</text>
+                                <text x="116" y="341" text-anchor="middle" class="node-sub">1st Child</text>
+                                <text x="116" y="358" text-anchor="middle" class="node-detail">m. Valsamma (1970)</text>
+                            </a>
+                        </g>
+
+                        <!-- 2. George -->
+                        <g>
+                            <a class="node-link" href="IttiavirahKunjappan_George.html" xlink:href="IttiavirahKunjappan_George.html" title="Open George — Under Construction">
+                                <rect x="210" y="294" width="156" height="84" class="node-male" />
+                                <text x="288" y="322" text-anchor="middle" class="node-title">George</text>
+                                <text x="288" y="341" text-anchor="middle" class="node-sub">2nd Child</text>
+                                <text x="288" y="358" text-anchor="middle" class="node-detail">Zambia, Africa</text>
+                            </a>
+                        </g>
+
+                        <!-- 3. Ouseppachan -->
+                        <g>
+                            <a class="node-link" href="IttiavirahKunjappan_Ouseppachan.html" xlink:href="IttiavirahKunjappan_Ouseppachan.html" title="Open Ouseppachan — Under Construction">
+                                <rect x="382" y="294" width="156" height="84" class="node-male" />
+                                <text x="460" y="322" text-anchor="middle" class="node-title">Ouseppachan</text>
+                                <text x="460" y="341" text-anchor="middle" class="node-sub">3rd Child</text>
+                                <text x="460" y="358" text-anchor="middle" class="node-detail">b. 1949 &bull; Ph.D. (Delhi)</text>
+                            </a>
+                        </g>
+
+                        <!-- 4. Alice -->
+                        <g>
+                            <a class="node-link" href="IttiavirahKunjappan_Alice.html" xlink:href="IttiavirahKunjappan_Alice.html" title="Open Alice — Under Construction">
+                                <rect x="554" y="294" width="156" height="84" class="node-female" />
+                                <text x="632" y="322" text-anchor="middle" class="node-title">Alice</text>
+                                <text x="632" y="341" text-anchor="middle" class="node-sub">4th Child</text>
+                                <text x="632" y="358" text-anchor="middle" class="node-detail">b. Jul 15, 1946</text>
+                            </a>
+                        </g>
+
+                        <!-- 5. Sheeba -->
+                        <g>
+                            <a class="node-link" href="IttiavirahKunjappan_Sheeba.html" xlink:href="IttiavirahKunjappan_Sheeba.html" title="Open Sheeba — Under Construction">
+                                <rect x="726" y="294" width="156" height="84" class="node-female" />
+                                <text x="804" y="322" text-anchor="middle" class="node-title">Sheeba</text>
+                                <text x="804" y="341" text-anchor="middle" class="node-sub">5th Child</text>
+                                <text x="804" y="358" text-anchor="middle" class="node-detail">b. Jan 31, 1961</text>
+                            </a>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-focal"></span>Current Page</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-male"></span>Male Member</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-female"></span>Female Member</span>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="KochuKallarackalOuseph_Ittiavirah.html" class="footer-link">&larr; 6th Generation (Ittiavirah KochuKallarackal)</a>
+                    <a href="KochuKallarackalHeritageTree.html" class="footer-link">Return to Heritage Family Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
