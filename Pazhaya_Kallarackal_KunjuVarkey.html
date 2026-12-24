@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pazhaya Kallarackal KunjuVarkey (1810–1878) — Fourth Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #fcfaf5;
+            color: #2c1a0c;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0 0 60px 0;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+        .nav-title p {
+            margin: 2px 0 0;
+            max-width: none;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+            text-align: center;
+        }
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        .page-content {
+            padding: 20px 25px 0 25px;
+        }
+        .header-box {
+            text-align: center;
+        }
+        .header-box h2 {
+            margin: 8px 0;
+            color: #3b2210;
+            font-size: 24px;
+        }
+        p {
+            max-width: 960px;
+            margin: 0 auto 1.4em auto;
+            font-size: 16.5px;
+            text-align: justify;
+        }
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+        .history-section p {
+            font-size: var(--prose-size, 16.5px);
+        }
+        a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a.node-link:hover rect {
+            stroke-width: 2.8;
+            filter: brightness(0.96) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+        }
+
+        @media print {
+            .top-nav {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KallarackalHeritageTree.html" class="nav-btn" title="Back to Kallarackal Heritage Tree">
+                &larr; Heritage Tree
+            </a>
+            <a href="Mathai_and_Mariya_Mukkatt.html" class="nav-btn" title="Read Third Generation History">
+                3rd Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Pazhaya Kallarackal KunjuVarkey (1810&ndash;1878)</h1>
+            <p>Fifth Son of Mathai &amp; Mariya Mukkatt &bull; Fourth Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+<div class="page-content">
+  <div style="width: 60%; margin: 0 auto; text-align: center;" class="header-box">
+  <p style="text-align: center; font-weight: 700; color: #8c5d1e; margin-bottom: 4px;">നാലാം തലമുറ</p>
+  <h2>Pazhaya Kallarackal KunjuVarkey പഴയകല്ലറക്കൽ കുഞ്ഞുവർക്കി</h2>
+</div>
+
+  <!-- KunjuVarkey & Mariya Family Tree -->
+  <div style="width: 100%; max-width: 1500px; margin: 25px auto 35px auto; overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch;">
+    <svg class="family-sub-tree" width="1480" height="236" viewBox="0 0 1480 236" style="background: #ffffff; border: 2px solid #b38938; border-radius: 12px; box-shadow: 0 10px 28px rgba(60, 40, 18, 0.12); display: block; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      
+      <!-- Connectors -->
+      <!-- Vertical stem from parents -->
+      <line x1="740" y1="78" x2="740" y2="118" stroke="#af8133" stroke-width="2.5" />
+      <!-- Horizontal branch spanning all 8 children -->
+      <line x1="110" y1="118" x2="1370" y2="118" stroke="#af8133" stroke-width="2.5" />
+      <!-- Vertical drops to each child -->
+      <line x1="110" y1="118" x2="110" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="290" y1="118" x2="290" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="470" y1="118" x2="470" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="650" y1="118" x2="650" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="830" y1="118" x2="830" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="1010" y1="118" x2="1010" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="1190" y1="118" x2="1190" y2="148" stroke="#af8133" stroke-width="2.5" />
+      <line x1="1370" y1="118" x2="1370" y2="148" stroke="#af8133" stroke-width="2.5" />
+
+      <!-- Parents Box (Generation 4) -->
+      <g>
+        <a class="node-link" href="Pazhaya_Kallarackal_KunjuVarkey_Family_Tree.html" xlink:href="Pazhaya_Kallarackal_KunjuVarkey_Family_Tree.html" title="Open Pazhaya Kallarackal KunjuVarkey Family Tree">
+          <rect x="580" y="18" width="320" height="60" rx="8" ry="8" fill="#fdfaf3" stroke="#b38938" stroke-width="2.5" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.15));" />
+          <text x="740" y="42" text-anchor="middle" font-size="15px" font-weight="700" fill="#2c1a0c">KunjuVarkey &amp; Mariya</text>
+          <text x="740" y="62" text-anchor="middle" font-size="12px" font-weight="600" fill="#7a5823">(Mariya from Puthenpura, Pulinkunnu)</text>
+        </a>
+      </g>
+
+      <!-- Child 1: Mathai (Son) -->
+      <g>
+        <a class="node-link" href="Kollamkulam_Kunjuvarkey_Mathai.html" xlink:href="Kollamkulam_Kunjuvarkey_Mathai.html" title="Open Kollamkulam Kunjuvarkey Mathai">
+          <rect x="34" y="148" width="152" height="64" rx="8" ry="8" fill="#eef5fa" stroke="#5d88a4" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+          <text x="110" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#1e3a5f">Mathai</text>
+          <text x="110" y="194" text-anchor="middle" font-size="11.5px" font-weight="600" fill="#4a6572">Kollamkulam</text>
+        </a>
+      </g>
+
+      <!-- Child 2: Mariya (Daughter) -->
+      <g>
+        <rect x="214" y="148" width="152" height="64" rx="8" ry="8" fill="#faf0f2" stroke="#bc7585" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="290" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#6d2b3c">Mariya</text>
+        <text x="290" y="194" text-anchor="middle" font-size="11.5px" font-weight="600" fill="#8c4e5e">m. Varkey</text>
+      </g>
+
+      <!-- Child 3: Mathu (Son) -->
+      <g>
+        <rect x="394" y="148" width="152" height="64" rx="8" ry="8" fill="#eef5fa" stroke="#5d88a4" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="470" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#1e3a5f">Mathu</text>
+        <text x="470" y="194" text-anchor="middle" font-size="11px" font-weight="500" fill="#607d8b">(died in childhood)</text>
+      </g>
+
+      <!-- Child 4: Aaly (Daughter) -->
+      <g>
+        <rect x="574" y="148" width="152" height="64" rx="8" ry="8" fill="#faf0f2" stroke="#bc7585" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="650" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#6d2b3c">Aaly </text>
+        <text x="650" y="194" text-anchor="middle" font-size="11.5px" font-weight="600" fill="#8c4e5e">m. Kunjakko</text>
+      </g>
+
+      <!-- Child 5: Kuruvilla (Son) -->
+      <g>
+        <a class="node-link" href="Anathanam_KunjuVarkey_Kuruvila.html" xlink:href="Anathanam_KunjuVarkey_Kuruvila.html" title="Open Anathanam KunjuVarkey Kuruvila">
+          <rect x="754" y="148" width="152" height="64" rx="8" ry="8" fill="#eef5fa" stroke="#5d88a4" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+          <text x="830" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#1e3a5f">Kuruvilla </text>
+          <text x="830" y="194" text-anchor="middle" font-size="11.5px" font-weight="600" fill="#4a6572">Anathanam</text>
+        </a>
+      </g>
+
+      <!-- Child 6: Mathu (Son) -->
+      <g>
+        <rect x="934" y="148" width="152" height="64" rx="8" ry="8" fill="#eef5fa" stroke="#5d88a4" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="1010" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#1e3a5f">Mathu </text>
+        <text x="1010" y="194" text-anchor="middle" font-size="11px" font-weight="500" fill="#607d8b">(shooting accident)</text>
+      </g>
+
+      <!-- Child 7: Chachi (Daughter) -->
+      <g>
+        <rect x="1114" y="148" width="152" height="64" rx="8" ry="8" fill="#faf0f2" stroke="#bc7585" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="1190" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#6d2b3c">Chachi </text>
+        <text x="1190" y="194" text-anchor="middle" font-size="11.5px" font-weight="600" fill="#8c4e5e">m. Eapen</text>
+      </g>
+
+      <!-- Child 8: Anna (Daughter) -->
+      <g>
+        <rect x="1294" y="148" width="152" height="64" rx="8" ry="8" fill="#faf0f2" stroke="#bc7585" stroke-width="2" style="filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.12));" />
+        <text x="1370" y="173" text-anchor="middle" font-size="13px" font-weight="700" fill="#6d2b3c">Anna </text>
+        <text x="1370" y="194" text-anchor="middle" font-size="11px" font-weight="500" fill="#8c4e5e">(died in childhood)</text>
+      </g>
+
+    </svg>
+  </div>
+<section id="malayalam-history" class="history-section" lang="ml">
+<p>
+    കല്ലറക്കൽ കുടുംബ ചരിത്ര പുസ്തകത്തിൽ നിന്നുള്ള ചില ഭാഗങ്ങൾ താഴെ കൊടുക്കുന്നു.
+</p>
+<p>    മത്തായിയുടെ അഞ്ചാമത്തെ പുത്രനായ കുഞ്ഞുവർക്കി 1810-ൽ ജനിച്ചു.  വിദ്യാഭ്യാസാനന്തരം പുളിങ്കുന്നിൽ പുത്തൻപുരയിൽ മാത്യവിൻറെ പുത്രിയായ മറിയാമ്മയെ വിവാഹം ചെയ്തു.  പഴയ കല്ലറയ്ക്കൽ കുടുംബത്തിൽത്തന്നെയായിരുന്നു അദ്ദേഹത്തിൻറെ താമസം.  കുഞ്ഞുവർക്കിക്കു് മത്തായി, മറിയ, മാത്തു, ഏലി, കുരുവിള, മാത്തു, ചാച്ചി, അന്ന എന്നിങ്ങനെ എട്ട് സന്താ നങ്ങൾ ജനിച്ചു.  1845-ൽ കുഞ്ഞുവർക്കി, മുൻപു് വാങ്ങിയിരുന്ന കൊല്ലങ്കളത്തു പുരയിടത്തിൽ ഒരു വീടു പണിയിക്കുകയും കുടുംബസഹിതം അവിടേയ്ക്കു താമസം മാറ്റുകയും ചെയ്തു.  പഴയ കല്ലറയ്ക്കൽവീട് പൊളിച്ചു പണിയണമെന്നുള്ള ഉദ്ദേശത്തോടുകൂടിയായിരുന്നു ഈ പ്രവൃത്തി.
+</p>
+<p>
+      കുഞ്ഞുവർക്കിയുടെ ആദ്യപുത്രനായ മത്തായിയെക്കൊണ്ടു് കിഴക്കേത്തലക്കൽ കുടുംബത്തിലെ ചാക്കോയുടെ പുത്രിയായ മറിയയെ കല്യാണം കഴിപ്പിച്ചു.  രണ്ടു സന്താനങ്ങൾ ജനിച്ചശേഷം മത്തായിയുടെ ഭാരൃ അകാലചരമമടഞ്ഞു.  പിന്നീടു മത്തായി കുറുമ്പനാടത്തു പുത്തൻ വീട്ടിൽ കുടുംബത്തിലെ ഏലിയെ പുനർവിവാഹം ചെയ്തു.
+</p>
+<p>
+      കുഞ്ഞുവർക്കിയുടെ രണ്ടാമത്തെ സന്താനമായ മറിയയെ വിവാഹം ചെയ്തതു് തോട്ടയ്ക്കാട്ട് കൊണ്ടാടിക്കൽ വീട്ടിലെ വർക്കിയെന്ന യുവാവായിരുന്നു.
+</p>
+<p>
+      മൂന്നാമത്തെ സന്താനമായ മാത്തുവാകട്ടെ, നിർഭാഗ്യവശാൽ ബാല്യത്തിൽത്തന്നെ മരിച്ചുപോയി.
+</p>
+<p>
+      നാലാമത്തെ സന്താനമായ ഏലിയെ കാഞ്ഞിരപ്പള്ളി കിഴക്കേത്തലയ്ക്കൽ കുടുംബത്തിലെ കുഞ്ഞാക്കോയേക്കൊണ്ടു് വിവാഹം കഴിപ്പിച്ചു.
+</p>
+<p>
+      അഞ്ചാമത്തെ സന്താനമായ കുരുവിളയാകട്ടെ, ചമ്പക്കുളത്തു മാപ്പിളശ്ശേരി കുടുംബത്തിലെ ഉമ്മൻ എന്നയാളുടെ പുത്രി ചാച്ചിയെ വിവാഹംചെയ്തു.  1881-ലെ മകരം മാസത്തിൽ, തന്റെ ആദ്യഭാര്യയുടെ മരണശേഷം, കാഞ്ഞിരപ്പള്ളി കരിപ്പപ്പറമ്പിൽ തോമന്റെ മകളായ ചാച്ചിയെ കുരുവിള വിവാഹം കഴിച്ചു.
+</p>
+<p>
+      ആറാം സന്താനമായ മാത്തു അപകടനിലയിൽ വെടിയേറ്റു മൃതിയടഞ്ഞു.
+</p>
+<p>
+      ഏഴാമത്തെ സന്താനമായ ചാച്ചിയെ മീനച്ചിൽ കിഴവറയാറ്റുകരയിൽ തറപ്പേൽ ഈപ്പൻ വിവാഹം ചെയ്തു.
+</p>
+<p>
+      എട്ടാമത്തെ സന്താനമായ അന്ന ബാല്യകാലത്തുതന്നെ മരിച്ചുപോയി.
+</p>
+<p>
+      നാലാം തലമുറക്കാരനായ മേൽവിവരിച്ച കുഞ്ഞു വർക്കിയുടെ പ്രധാന തൊഴിൽ കച്ചവടമായിരുന്നു,  
+  നെല്ലം പണവും പലിശയ്ക്കും കൊടുത്തും വാങ്ങിയും കഴിഞ്ഞുവന്നതിനും പുറമെ മറ്റു പല ബിസിനസ്സിലുമേർപ്പെടുകയുണ്ടായി.  
+  മുഞ്ഞനാട്ടു് മാത്തൻപിള്ള എന്നയാളുമായി പങ്കുചേർന്നു് സർക്കാർ മുളകുതൂക്കുകയും ചെയ്തിരുന്നു.  
+  പഴയപള്ളിക്കു വടക്കു വശത്തുള്ള പുരത്തറയും, മാധവച്ചേരിപുരത്തറയും അതിൻറെ കിഴക്കുവശത്തുള്ള പുരത്തറയും എഴുതിവാങ്ങിച്ചു. 
+  1852-ൽ അദ്ദേഹം വില്ലിനിചേരിക്കലും, 1863-ൽ ആനത്താനം ചേരിക്കലും വാങ്ങി.  ആനത്താനം ചേചരിക്കലിൻറെ വടക്കുഭാഗത്തുള്ള 
+  പുലിയുറുമ്പു പുന്നച്ചേരി, ആനക്കുഴി പുരയിടം, ഗണപതിക്ഷേത്രത്തിനു തെക്കുവശത്തുള്ള നന്താവനത്തിൽ പുരയിടം എന്നിവ വാങ്ങിയതും 
+  കുഞ്ഞുവർക്കിയുടെ നേട്ടങ്ങളത്രെ.  മാത്രമല്ല, കാരിക്കാട്ടുചേരിക്കൽ, ഇരമല്ലൂർ ചേരിക്കൽ, കുതിരവൻകാവുചേരിക്കൽ, നെല്ലിമല ചേരിക്കൽ 
+  എന്നീ പുരയിടങ്ങൾ വാങ്ങിയതും ഇദ്ദേഹമത്രെ.
+</p>
+<p>
+      1865-ൽ പഴയ കല്ലറയ്ക്കൽ പുര പുതുക്കിപ്പണിതു.  1866-ൽ ആനത്താനത്തിൽ പബ്ളിക്കു് റോഡരുകിൽ ഒരു പീടികപണിതു കച്ചവടമാരംഭിച്ചു. 
+  പിന്നീടു് 1869-ൽ മകൻ കുരുവിളയെ പീടികയുടെ ചുമതലയേൽപിച്ചു്, ആനത്താനത്തിൽ ദേഹണ്ഡങ്ങൾ നടത്തി. 
+  1878-ൽ വള്ളിക്കുഴിമററത്തിൽ നായരോടു് പുളിക്കലാത്തുപുരയിടവും, മാറുകാട്ടുപുരയിടവും ഒററിയെഴുതിവാങ്ങിച്ചു.  
+  ഈവിധമെല്ലാം കുടുംബസ്വത്തുക്കളെ പുഷ്ടിപ്പെടുത്തിയിരുന്നു.
+</p>
+<p>
+    1878 മകരമാസത്തിൽ തൻറെ പൗത്രിയായ ഏലിയുടെ വിവാഹത്തിൽ പങ്കെടുക്കുവാൻ പാലായിൽ പോയിരുന്ന അവസരത്തിൽ കുഞ്ഞുവർക്കിക്കു് 
+  കലശലായ സുഖക്കേടു ബാധിച്ചു.  അദ്ദേഹത്തെ മഞ്ചലിൽ എടുത്തു കൊല്ലങ്കുളത്തുവീട്ടിൽ കൊണ്ടുവന്നു കിടത്തി.  തൻറെ അന്തൃകാലം അടുത്തിരിക്കുന്നുവെന്നു 
+  മനസ്സിലാക്കിയ കുഞ്ഞുവർക്കി, പൂർവ്വികന്മാരേപ്പോലെ തന്നെ തനിക്കും പൂർവകുടുംബമായ പഴയങ്ങാടി കല്ലറയ്ക്കൽ വീട്ടിൽത്തന്നെ കിടന്നു മരിക്കണമെന്ന് 
+  അതിയായ ആഗ്രഹം പ്രകടിപ്പിച്ചു.  പുത്രന്മാർ അദ്ദേഹത്തെ പിറേറദിവസം തന്നെ കല്ലറയ്ക്കൽ വീട്ടിലേക്കു കൊണ്ടുവന്നു രണ്ടു ദിവസത്തിനുശേഷം 
+  കുഞ്ഞുവർക്കി മരണമടഞ്ഞു.  മരണസമയത്തു് അദ്ദേഹത്തിനു് 68 വയസ്സ് പ്രായമുണ്ടായിരുന്നു.
+</p>
+</section>
+
+<section id="english-translation" class="history-section" lang="en">
+<p>
+    The following is exerpts from Kallarakal Family History originally written by Anathanam, Karickatturumbil, Kuruvila KunjuVarkey and subsequently updated in 1976.
+</p>
+<br>
+<p>
+    Kunjuvarkey, the fifth son of Mathai, was born in 1810. After completing his education, he married Mariamma, the daughter of Mathew from the Puthenpura house in Pulinkunnu. He resided within the ancestral Pazhaya Kallarakkal family home. Kunjuvarkey had eight children: Mathai, Maria, Mathu, Eli, Kuruvilla, Mathu, Chachi, and Anna.  In 1845, Kunjuvarkey had a house built on the Kollankalathu property—which he had purchased earlier—and moved there with his family. This was done with the intention of demolishing and rebuilding the old Kallarackal house.
+</p>
+<p>
+    Mathai, the eldest son of Kunjuvarkey, married Mariya, the daughter of Chacko from the Kizhakethalakkal family. After two children were born, Mathai’s wife passed away prematurely. Subsequently, Mathai remarried Eli, who belonged to the Kurumbanadathu Puthen Veedu family.
+</p>
+<p>
+   Maria, the second child of Kunju Varkey, was married to a young man named Varkey from the Thottaykkattu Kondadikkal household.
+</p>
+<p>
+   As for the third child, Mathu, he unfortunately passed away in his childhood.
+</p>
+<p>
+  The fourth child, Eli, was married to Kunjakko from the Kanjirappally Kizhakethalakkal family.
+</p>
+<p>
+    Kuruvila, the fifth child, married Chachi—the daughter of a man named Oommen from the Mappilassery family in Champakulam.  After the death of his first wife, in the month of Makaram, 1881, Kuruvila remarried Chachi, the daughter of Thomman from Karippapparambil in Kanjirappally.
+</p>
+<p>
+    Mathu, the sixth child, died after being shot in a critical incident.
+</p>
+<p>
+    Tharappel Eepan, from Kizhavarayattukara in Meenachil, married Chachi, the seventh child.
+</p>
+<p>
+    Anna, the eighth child, passed away in her childhood.
+</p>
+<p>
+    Kunju Varkey—the fourth-generation descendant mentioned earlier—was primarily engaged in trade.  
+Beyond lending and borrowing paddy and money at interest, he involved himself in various other business ventures.  
+In partnership with a man named Munjanattu Mathan Pillai, he also undertook the government contract for weighing pepper.  
+He acquired—through formal deeds—the *purathara* (homestead plot) located to the north of the 'Old Church' (*Pazhayapalli*), the Madhavacheri *purathara*, and another *purathara* situated to the east of the latter.  
+In 1852, he [acquired] Villinicherikkal.  In 1863, he acquired the Anathanam Cherikkal. It was also through Kunju Varkey’s efforts that the Puliyurumbu Punnacheri (located to the north of Anathanam Cherikkal), the Anakuzhi Purayidam, and the Nandavanam Purayidam (situated to the south of the Ganapathi temple) were purchased. Furthermore, it was he who acquired the properties known as Karikkattu Cherikkal, Iramalloor Cherikkal, Kuthiravankavu Cherikkal, and Nellimala Cherikkal.
+</p>
+<p>
+    In 1865, the old 'Kallarackal Pura' (ancestral house/structure) was renovated. In 1866, a shop was constructed by the public road at 'Anathanathil,' and business operations were commenced. 
+Later, in 1869, the responsibility for the shop was entrusted to his son, Kuruvila, while he himself focused on managing the affairs at 'Anathanathil.' 
+In 1878, he acquired the 'Pulikkalathu' and 'Marukattu' properties from a Nair individual of the 'Vallikkuzhimarathil' family through an *otti* (a form of traditional usufructuary mortgage). 
+In these various ways, he expanded and strengthened the family assets.
+</p>
+<p>
+    In the month of Makaram, 1878, while in Pala to attend the wedding of his granddaughter, Eli, Kunjuvarkey fell severely ill. He was carried in a *manchil* (palanquin) to the Kollankulam house. Realizing that his final days were approaching, Kunjuvarkey expressed a strong desire—much like his ancestors—to pass away at the ancestral home, the Pazhayangadi Kallarakkal house.  The very next day, his sons brought him to Kallarakkal Veedu; two days later, Kunjuvarkey passed away. He was 68 years old at the time of his death.
+</p>
+</section>
+</div>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
