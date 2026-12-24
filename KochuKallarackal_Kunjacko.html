@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KochuKallarackal Kunjacko Family Tree - Travancore Heritage Theme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        padding: 54px 20px 30px;
+        min-height: 100vh;
+    }
+    .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 5px 24px;
+        min-height: 44px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-left {
+        grid-column: 1;
+        display: flex;
+        align-items: center;
+    }
+    .nav-title {
+        grid-column: 2;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .nav-title h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: 0.2px;
+        text-align: center;
+    }
+    .nav-title p {
+        margin: 1px 0 0;
+        font-size: 11px;
+        line-height: 1.2;
+        opacity: 0.85;
+        text-align: center;
+    }
+    .nav-controls {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .tool-btn {
+        height: 28px;
+        min-width: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+    .fit-btn, .print-btn, .back-btn { padding: 0 10px; font-size: 11.5px; }
+    .v-line { width: 1px; height: 16px; margin: 0 3px; }
+    .zoom-text { font-size: 12px; font-weight: 600; min-width: 44px; text-align: center; }
+
+    .tree-scroll-wrapper {
+        width: 100%;
+        max-width: 1700px;
+        margin: 0 auto;
+        overflow: auto;
+        padding: 10px 5px 30px;
+        display: flex;
+        justify-content: center;
+    }
+    .tree-container {
+        display: block;
+        margin: 0 auto;
+        transform-origin: top center;
+        transition: transform 0.2s ease;
+        height: auto !important;
+    }
+    rect { stroke-width: 2.5; rx: 8; ry: 8; }
+    rect.legend-swatch { stroke-width: 1.5; rx: 3; ry: 3; }
+    text { font-weight: 600; font-size: 14px; user-select: none; }
+    text.root-text { font-size: 16px; font-weight: 700; }
+    text.sub-text { font-size: 11.5px; font-weight: 500; font-style: italic; opacity: 0.8; }
+    text.legend-text { font-size: 11px; font-weight: 600; opacity: 0.85; }
+    line { stroke-width: 2.5; }
+
+    @media print {
+        .top-nav { display: none !important; }
+        body { padding: 0 !important; background: white !important; }
+        .tree-scroll-wrapper { overflow: visible !important; }
+        .tree-container, .bio-card { transform: none !important; box-shadow: none !important; }
+    }
+
+        body {
+            background: #1f1610;
+            background-image: radial-gradient(ellipse at 50% 20%, #2e2017 0%, #1a120d 80%, #0d0805 100%);
+            color: #f7eedc;
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+        .top-nav {
+            background: rgba(31, 22, 16, 0.88);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+        .nav-title h2 { font-family: 'Cinzel', serif; color: #edd18c; letter-spacing: 0.5px; }
+        .nav-title p { color: #c9b183; font-family: 'Lora', serif; font-style: italic; }
+        .tool-btn {
+            background: #2a1b12;
+            border: 1px solid #af8133;
+            color: #f0dbaf;
+        }
+        .tool-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+        }
+        .v-line { background: rgba(175, 129, 51, 0.4); }
+        .zoom-text { color: #edd18c; }
+        .tree-container {
+            background: #fbf7ee;
+            border: 4px solid #b38938;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            border-radius: 6px;
+        }
+        .tree-container line {
+            stroke: #af8133 !important;
+            stroke-width: 2.7;
+        }
+        .tree-container rect[fill="#e3f2fd"] {
+            fill: #eef5fa !important;
+            stroke: #5d88a4 !important;
+            filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.15));
+        }
+        .tree-container rect[fill="#fce4ec"] {
+            fill: #faf0f2 !important;
+            stroke: #bc7585 !important;
+            filter: drop-shadow(0 3px 6px rgba(60, 40, 18, 0.15));
+        }
+        .tree-container text {
+            fill: #2c1a0c !important;
+        }
+
+        a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a.node-link rect {
+            cursor: pointer;
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+        a.node-link:hover rect {
+            filter: brightness(0.96) drop-shadow(0 4px 8px rgba(0,0,0,0.18)) !important;
+            stroke-width: 3.2 !important;
+        }
+        a.node-link text {
+            cursor: pointer;
+            transition: fill 0.2s ease;
+        }
+        a.node-link:hover text {
+            text-decoration: underline;
+            fill: #000000 !important;
+        }
+
+        .bio-wrapper {
+            width: 100%;
+            max-width: 960px;
+            margin: 6px auto 40px;
+            padding: 0 5px;
+        }
+        .bio-card {
+            background: #fbf7ee;
+            border: 4px solid #b38938;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            border-radius: 6px;
+            padding: 36px 46px;
+            color: #2c1a0c;
+        }
+        .bio-section {
+            margin: 0;
+        }
+        .bio-lang-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: #9a6e24;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .bio-section h3 {
+            margin: 0;
+            text-align: center;
+            color: #2c1a0c;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .bio-dates {
+            text-align: center;
+            font-family: 'Lora', 'Georgia', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7c5618;
+            margin: 4px 0 22px;
+        }
+        .bio-section p {
+            margin: 0 0 16px;
+            text-align: justify;
+            text-indent: 2em;
+            color: #2c1a0c;
+        }
+        .bio-section p:last-child {
+            margin-bottom: 0;
+        }
+        .bio-ml {
+            font-family: 'Noto Serif Malayalam', 'Rachana', 'Manjari', serif;
+            font-size: 15.5px;
+            line-height: 1.95;
+        }
+        .bio-ml h3 {
+            font-family: 'Noto Serif Malayalam', 'Rachana', 'Manjari', serif;
+            font-size: 21px;
+        }
+        .bio-en {
+            font-family: 'Lora', 'Georgia', serif;
+            font-size: 15.5px;
+            line-height: 1.85;
+        }
+        .bio-en h3 {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            letter-spacing: 0.4px;
+        }
+        .bio-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 0;
+            color: #b38938;
+        }
+        .bio-divider::before,
+        .bio-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+        @media (max-width: 640px) {
+            .bio-card {
+                padding: 24px 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="top-nav">
+        <div class="nav-left">
+            <a class="tool-btn back-btn" href="KallarackalHeritageTree.html" title="Return to Main Family Tree">← Main Tree</a>
+        </div>
+        <div class="nav-title">
+            <h2>KochuKallarackal Kunjacko Family Tree</h2>
+            <p>Kanjirapally, Kallarackal, Anathanam Lineage</p>
+        </div>
+        <div class="nav-controls">
+            <button class="tool-btn" onclick="changeZoom(-0.1)" title="Zoom Out">−</button>
+            <span class="zoom-text" id="zoomLevel">100%</span>
+            <button class="tool-btn" onclick="changeZoom(0.1)" title="Zoom In">+</button>
+            <button class="tool-btn" onclick="resetZoom()" title="Original Size">1:1</button>
+            <button class="tool-btn fit-btn" onclick="fitWidth()" title="Fit to Screen Width">Fit Width</button>
+            <div class="v-line"></div>
+            <button class="tool-btn print-btn" onclick="window.print()" title="Print or Save as PDF">🖨️ Print</button>
+        </div>
+    </div>
+    
+    <div class="tree-scroll-wrapper" id="scrollWrapper">
+        <svg id="familySvg" class="tree-container" width="960" height="440" viewBox="0 0 960 440" preserveAspectRatio="xMidYMin meet">
+            
+    <g class="watermark-travancore" opacity="0.18" pointer-events="none" user-select="none">
+        <path d="M 60 155 Q 480 55 900 155" stroke="#af8133" stroke-width="3" fill="none"/>
+        <path d="M 60 167 Q 480 67 900 167" stroke="#af8133" stroke-width="1.5" stroke-dasharray="6,4" fill="none"/>
+        
+        <g transform="translate(480, 235) scale(1.0)">
+            <path d="M -60 40 C -40 25, -20 35, 0 45 C 20 35, 40 25, 60 40 C 40 55, -40 55, -60 40 Z" fill="#b8860b"/>
+            <path d="M -45 42 C -30 20, 0 25, 0 45 C 0 25, 30 20, 45 42 Z" fill="#cfa02c"/>
+            <rect x="-7" y="-70" width="14" height="105" rx="3" fill="#b8860b"/>
+            <rect x="-42" y="-45" width="84" height="14" rx="3" fill="#b8860b"/>
+            <circle cx="0" cy="-73" r="7" fill="#cfa02c"/>
+            <circle cx="-45" cy="-38" r="7" fill="#cfa02c"/>
+            <circle cx="45" cy="-38" r="7" fill="#cfa02c"/>
+            <circle cx="0" cy="-15" r="70" fill="none" stroke="#af8133" stroke-width="1.5" stroke-dasharray="4,6"/>
+        </g>
+        <g transform="translate(480, 402)">
+            <path d="M -200 0 L 200 0" stroke="#b8860b" stroke-width="2"/>
+            <path d="M -140 8 L 140 8" stroke="#b8860b" stroke-width="1"/>
+            <circle cx="0" cy="0" r="5" fill="#b8860b"/>
+            <circle cx="-90" cy="0" r="3" fill="#b8860b"/>
+            <circle cx="90" cy="0" r="3" fill="#b8860b"/>
+        </g>
+    </g>
+
+            <line x1="480" y1="129" x2="480" y2="195" />
+            <line x1="185" y1="195" x2="775" y2="195" />
+            <line x1="185" y1="195" x2="185" y2="240" />
+            <line x1="480" y1="195" x2="480" y2="240" />
+            <line x1="775" y1="195" x2="775" y2="240" />
+
+            <g>
+                <a class="node-link" href="KallarackalHeritageTree.html" xlink:href="KallarackalHeritageTree.html" title="Return to Kanjirapally, Kallarackal, Anathanam Family Tree">
+                    <rect x="340" y="65" width="280" height="64" fill="#e3f2fd" stroke="#90caf9" />
+                    <text class="root-text" x="480.0" y="94.0" text-anchor="middle">KochuKallarackal Kunjacko</text>
+                    <text class="sub-text" x="480.0" y="114.0" text-anchor="middle">Son of Mathai &amp; Mariya Mukkatt</text>
+                </a>
+            </g>
+
+            <g>
+                <a class="node-link" href="MathaiVadekkeparampil.html" xlink:href="MathaiVadekkeparampil.html" title="Open Mathai Vadekkeparampil">
+                    <rect x="55" y="240" width="260" height="64" fill="#e3f2fd" stroke="#90caf9" />
+                    <text x="185.0" y="269.0" text-anchor="middle">Mathai Vadekkeparampil</text>
+                    <text class="sub-text" x="185.0" y="289.0" text-anchor="middle">Son</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="AnnammaKizhekkethalackal.html" xlink:href="AnnammaKizhekkethalackal.html" title="Open Annamma Kizhekkethalackal">
+                    <rect x="350" y="240" width="260" height="64" fill="#fce4ec" stroke="#f48fb1" />
+                    <text x="480.0" y="269.0" text-anchor="middle">Annamma Kizhekkethalackal</text>
+                    <text class="sub-text" x="480.0" y="289.0" text-anchor="middle">Daughter</text>
+                </a>
+            </g>
+            <g>
+                <a class="node-link" href="OusephKallarackal.html" xlink:href="OusephKallarackal.html" title="Open Ouseph Kallarackal">
+                    <rect x="645" y="240" width="260" height="64" fill="#e3f2fd" stroke="#90caf9" />
+                    <text x="775.0" y="269.0" text-anchor="middle">Ouseph Kallarackal</text>
+                    <text class="sub-text" x="775.0" y="289.0" text-anchor="middle">Son</text>
+                </a>
+            </g>
+
+            <g transform="translate(780, 394)">
+                <rect class="legend-swatch" x="0" y="0" width="14" height="14" fill="#e3f2fd" stroke="#90caf9" />
+                <text class="legend-text" x="20" y="11">Male</text>
+                <rect class="legend-swatch" x="68" y="0" width="14" height="14" fill="#fce4ec" stroke="#f48fb1" />
+                <text class="legend-text" x="88" y="11">Female</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="bio-wrapper">
+        <div class="bio-card">
+            <section class="bio-section bio-ml" lang="ml">
+                <div class="bio-lang-label">Family History (Malayalam)</div>
+                <h3>കൊച്ചകല്ലറയ്ക്കൽ കുഞ്ചാക്കോ</h3>
+                <div class="bio-dates">(1802 - 1860)</div>
+                <p>മുന്നാം തലമുറക്കാരൻ മത്തായിയുടെ രണ്ടാമത്തെ പുത്രനായ കുഞ്ചാക്കോ ക്രിസ്തുവർഷം 1802-ൽ ജനിച്ചു. വിദ്യാഭ്യാസാനന്തരം അമ്പലപ്പുഴയ്ക്കു സമീപം കുറിച്ചിക്കൽ “കിഴക്കേക്കേറ്റു്” എന്നു് ഇടക്കാലത്തറിയപ്പെടുന്ന കുടുംബക്കാരുടെ പൂർവ കുടുംബത്തിലെ ഔസേപ്പ് എന്നയാളുടെ പുത്രിയായ മറിയാമ്മയെ വിവാഹം കഴിച്ചു. വിവാഹാനന്തരം, പുത്തൻപള്ളി മുതൽ തെക്കോട്ടുണ്ടായിരുന്ന തെരുവിൻറെ കിഴക്കെ ലൈനിൽ ഇടയ്ക്കു് ഒരു വീടു പണിയിച്ചു് കുടുംബസമേതം അവിടേയ്ക്കു താമസം മാററി. രണ്ടാമത്തെ സന്താനമായ കുഞ്ചാക്കോ താമസിച്ചുവന്ന പ്രസ്തുത വീടു് “കൊച്ചുകല്ലറയ്ക്കൽ വീടു്” എന്നറിയപ്പെടാനും തുടങ്ങി.</p>
+                <p>കുഞ്ചാക്കോ കായികശക്തിയിലും, മന:ശക്തിയിലും അദ്വിതീയനായിരുന്നു. ഇദ്ദേഹം കൃഷികാരൃങ്ങൾ നടത്തിയും, നെല്ലം പണവും അന്യർക്കു പലിശയ്ക്കും കൊടുത്തും വാങ്ങിച്ചും ജീവിതം നയിച്ചുപോന്നു. കൂടാതെ തടിക്കച്ചവടത്തിലും അദ്ദേഹം ഇടപെടുകയുണ്ടായി. തിരുവിതാംകൂർ ദിവാനായിരുന്നശേഷം പെൻഷൻ പറ്റിയ കർണ്ണൽമൺട്രോ സായിപ്പുമായി അദ്ദേഹത്തിനുണ്ടായിരുന്ന സൗഹൃദം വ്യവസായങ്ങൾ നടത്തുന്നതിനു കൂടുതൽ സഹായകമായി.</p>
+                <p>വടക്കേപ്പറമ്പിൽ പുരയിടവും, വെളിയമ്പറമ്പിൽ പുരയിടവും, ചെറിയ നെല്ലിമല ചേരിക്കലും എഴുതിവാങ്ങിയതും കുഞ്ചാക്കോ തന്നെ. കുഞ്ചാക്കോയുടെ സന്താനങ്ങളും അഞ്ചാം തലമുറക്കാരുമായി മത്തായി, ഔസേപ്പു്, അന്ന എന്നിങ്ങനെ മൂന്നു സന്താനങ്ങളുണ്ടായിരുന്നു. ചില കുട്ടികൾ ബാല്യകാലത്തുതന്നെ മരണമടഞ്ഞതായി മനസ്സിലാക്കാൻ കഴിയുന്നു.</p>
+            </section>
+
+            <div class="bio-divider" aria-hidden="true"><span>✦</span></div>
+
+            <section class="bio-section bio-en" lang="en">
+                <div class="bio-lang-label">English Translation</div>
+                <h3>KochuKallarackal Kunjacko</h3>
+                <div class="bio-dates">(1802 – 1860)</div>
+                <p>Kunjacko, the second son of third-generation Mathai, was born in 1802 AD. After his education, he married Mariyamma, the daughter of Ouseph from the ancestral family of the household known for a time as “Kizhakkekkettu” at Kurichikkal near Ambalappuzha. Following his marriage, he built a house midway along the eastern row of the street running south from Puthenpally and moved there with his family. This house, in which Kunjacko—the second child—resided, came to be known as “Kochukallarackal Veedu” (Kochukallarackal House).</p>
+                <p>Kunjacko was unmatched in both physical strength and mental fortitude. He made his living through agriculture and by lending and transacting paddy and money at interest with others. In addition, he was also involved in the timber trade. His friendship with Colonel Munro Sahib, who had retired after serving as the Diwan of Travancore, proved greatly helpful in carrying out his business enterprises.</p>
+                <p>It was Kunjacko himself who acquired by deed the Vadakkeparampil property, the Veliyamparampil property, and the Cheriya Nellimala cherikkal (upland estate). As Kunjacko’s children and members of the fifth generation, he had three children: Mathai, Ouseph, and Anna. It is understood that a few other children passed away in early childhood.</p>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        let currentZoom = 1.0;
+        const svgElement = document.getElementById('familySvg');
+        const zoomDisplay = document.getElementById('zoomLevel');
+        const scrollWrapper = document.getElementById('scrollWrapper');
+
+        function applyZoom() {
+            svgElement.style.transform = `scale(${currentZoom})`;
+            zoomDisplay.textContent = Math.round(currentZoom * 100) + '%';
+        }
+        function changeZoom(delta) {
+            currentZoom = Math.min(2.0, Math.max(0.35, currentZoom + delta));
+            applyZoom();
+        }
+        function resetZoom() {
+            currentZoom = 1.0;
+            applyZoom();
+        }
+        function fitWidth() {
+            const availableWidth = scrollWrapper.clientWidth - 40;
+            currentZoom = Math.max(0.35, Math.min(1.0, availableWidth / 960));
+            applyZoom();
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth < 1010) {
+                fitWidth();
+            }
+        });
+    </script>
+
+</body>
+</html>
