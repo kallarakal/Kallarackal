@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathai &amp; Mariya Mukkatt — Third Generation Kallarackal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.25em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider between Malayalam and English */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .english-section {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KallarackalHeritageTree.html" class="nav-btn" title="Back to Kallarackal Heritage Tree">
+                &larr; Heritage Tree
+            </a>
+            <a href="Kanjirapally_Kallarackal_Ittiavirah.html" class="nav-btn" title="Read Second Generation History">
+                2nd Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Mathai &amp; Mariya Mukkatt</h1>
+            <p>Son of Ittiavirah &bull; Third Generation Kallarackal, Kanjirapally</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Third Generation</p>
+                <h2>Mathai &amp; Mariya Mukkatt</h2>
+                <p class="doc-subtitle">Son of Ittiavirah Kallarackal &amp; Daughter of Chacko Mukkatt (Nedumkunnam)</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Father</strong> &mdash; Ittiavirah (2nd Generation)</span>
+                    <span><strong>5 Sons</strong> &mdash; Ittiavirah, Kunjacko, Kuruvila, Mathai &amp; KunjuVarkey</span>
+                    <span><strong>1812</strong> &mdash; Mathai Passed Away (Age 33)</span>
+                    <span><strong>1838</strong> &mdash; Mariya Passed Away</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>മൂന്നാം തലമുറ</h3>
+                </div>
+
+                <div class="prose">
+                    <p>മൂന്നാം തലമുറക്കാരനായ മത്തായി കാലത്തിനനുസരിച്ചു് എല്ലാ വിദ്യാഭ്യാസവും നേടി. മാത്രമല്ല, ആയുധാഭ്യാസത്തിലും അദ്ദേഹം പ്രാവീണ്യം നേടിയിരുന്നുവെന്നു ചരിത്രം അനുശാസിക്കുന്നു. പ്രസ്തുത മത്തായി എന്ന പൂർവ്വികൻറെ വാളും, പരിചയും മറ്റും കുടുംബത്തു സൂക്ഷിച്ചിട്ടുള്ളതു് ഗ്രന്ഥകർത്താവായ ആറാംതലമുറക്കാരനും കണ്ടിട്ടുണ്ടു്.</p>
+
+                    <p>മൂന്നാം തലമുറക്കാരനായ മത്തായി 18-ാം നൂററാണ്ടിൻറെ അന്ത്യദശകത്തിൽ നെടുങ്കുന്നത്തു് “മുക്കാട്ടു്” കുടുംബത്തിലെ ചാക്കോയുടെ പുത്രി മറിയയെ വിവാഹം ചെയ്തു. ഈ ദമ്പതികൾക്കു് ഇട്ടിയവിരാ, കുഞ്ചാക്കോ, കുരുവിള, മത്തായി, കുഞ്ഞുവർക്കി എന്നിങ്ങനെ 5 പുരുഷ സന്താനങ്ങൾ ജനിച്ചു.</p>
+
+                    <p>കുടുംബകാരൃങ്ങളിൽ അതീവ തല്പരനായിരുന്ന മത്തായി കുടുംബത്തിൽ അടിമകളായുണ്ടായിരുന്ന “പുലയുരു” ടെയും, “ഉള്ളാടന്മാരു”ടെയും സഹായത്തോടെ മലകളിൽ കൃഷിയിറക്കി കുടുംബസ്വത്തു വർദ്ധിപ്പിക്കുന്നതിൽ ഗണ്യമായ പങ്കുവഹിച്ചു.</p>
+
+                    <p>ഈ അടിമകളുടെ സന്തതി പരമ്പരയിൽപ്പെട്ടവർ ഇതെഴുതുന്നയാളിൻറെ ജീവിതകാലത്തും കുടുംബവുമായി ബന്ധപ്പെട്ടിരുന്നു. അവർ കുടുബാംഗങ്ങളെ “കുഞ്ഞുതമ്പുരാൻ” എന്നു് ഉപചാരപൂർവം വിളിക്കുകയും, വനവിഭവങ്ങളായ, തേൻ, മെഴുക് മുതലായവ കല്ലറക്കൽ കുടുംബത്തിൻറെ എല്ലാ ശാഖകളിലും കൊണ്ടെക്കൊടുക്കുകയും ചെയ്യുന്നത് ഞാൻ തന്നെ കണ്ടിട്ടുള്ളതാണു്.</p>
+
+                    <p>കൂടാതെ പുളിയ്ക്കുൽ പുരയിടം വിലയ്ക്കു വാങ്ങിയതും മത്തായി തന്നെ. പ്രസ്തുത പുരയിടം “കല്ലറയ്ക്കൽ പുളിക്കൽ” എന്നാണ് അറിയപ്പെട്ടിരുന്നതു്. കല്ലറയ്ക്കൽ വീടു സ്ഥിതിചെയ്തിരുന്ന വലിയവീട്ടിൽ പുരയിടത്തിൻറെ കിഴക്കേ വീതാംശത്തിൽ നിന്നും കുറേ സ്ഥലം ക്രിസ്തുവർഷം 1802-ൽ പുത്തൻപുരയിൽ കൊച്ചീപ്പത്തരകനു്, ഒറ്റിയാധരാവകാശപ്രകാരം കൊടുത്തിരുന്നു. അങ്ങാടിയിൽ വലിയ വീട്ടിൽ തൊമ്മി ഒററിയാധാരപ്രകാരം കൊടുത്തിരുന്ന പ്രസ്തുത സ്ഥലം മത്തായി തിരിച്ചെടുത്തു് കുടുംബവസ്തുക്കളോടു് ചേർത്തതിനും രേഖകളുണ്ടു്.</p>
+
+                    <p>ഈവിധമെല്ലാം കുടുംബകാരൃങ്ങളിൽ വ്യാപ്രുതനായിരുന്ന മത്തായി 1812-ാംമാണ്ടു് കാഞ്ഞിരപ്പള്ളി അങ്ങാടിയിലെ വലിയ വീട്ടിൽ വച്ചു് ഇഹലോകവാസം വെടിഞഞ്ഞു. മത്തായിയുടെ മരണം കേവലം മുപ്പത്തിമൂന്നാമത്തെ വയസ്സിലായിരുന്നെന്നാണ് മനസ്സിലാക്കുവാൻ കഴിയുന്നതു്. മത്തായിയുടെ ഭാരൃയും, മുക്കാട്ടു കുടുംബാംഗവുമായിരുന്ന മറിയ, അപ്പനില്ലാത്ത അഞ്ചു സന്താനങ്ങളേയും, പരാശ്രയം കൂടാതെ വളർത്തി. വിവാഹപ്രായമെത്തിയപ്പോൾ പുത്രന്മാരെ കുടുംബസ്ഥിതിക്കനുസൃതമായി പാരമ്പരൃമുള്ള കുടുംബങ്ങളിൽനിന്നും വിവാഹം കഴിപ്പിച്ചു. കുടുംബ പരിപാലനയിൽ നിർണ്ണായകമായ പങ്കുവഹിച്ച മറിയയെ പിൻഗാമികൾ നന്ദിയോടും, സ്നേഹത്തോടും എന്നെന്നും അനുസ്മരിക്കേണ്ടതാകുന്നു. പുത്രന്മാരുടെ പരിചരണയിൽ കഴിഞ്ഞുകൂടിയ മറിയ 1838-ൽ അങ്ങാടിയിൽ കല്ലറയ്ക്കൽ വീട്ടിൽവച്ചു മരണമടഞ്ഞതായി പ്രസ്തുത കുടുംബത്തിൽ മരിച്ചുപോയവരുടെ ലിസ്റ്റിൽ കാണുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Third Generation &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Mathai, of the third generation, received all the education appropriate to his times. Moreover, family history records that he was also accomplished in martial arts and the use of weapons. The author of this chronicle, belonging to the sixth generation, has personally seen the sword, shield, and other arms of this ancestor Mathai preserved within the family.</p>
+
+                    <p>In the final decade of the 18th century, Mathai of the third generation married Mariya, daughter of Chacko of the &ldquo;Mukkatt&rdquo; family in Nedumkunnam. Five sons were born to this couple: Ittiavirah, Kunjacko, Kuruvila, Mathai, and KunjuVarkey.</p>
+
+                    <p>Deeply devoted to family affairs, Mathai played a significant role in increasing the family&rsquo;s wealth by cultivating the hill lands with the help of the Pulayas and Ulladans who were attached to the household as slaves (<em>adimakal</em>) in that era.</p>
+
+                    <p>Descendants of these people remained connected with the family even during the lifetime of the writer of this account. I myself have witnessed them respectfully addressing the family members as &ldquo;Kunju Thampuran&rdquo; (&ldquo;Young Lord&rdquo;) and bringing forest produce such as honey, beeswax, and the like to every branch of the Kallarackal family.</p>
+
+                    <p>Furthermore, it was Mathai who purchased the Pulickal property (<em>purayidam</em>), which came to be known as &ldquo;Kallarackal Pulickal.&rdquo; In AD 1802, a portion of land from the eastern share of the Valiyaveettil compound&mdash;where the Kallarackal house stood&mdash;had been given under a mortgage deed (<em>ottiyadharam</em>) to Puthenpurayil Kocheeppa Tharakan. There are also records confirming that Mathai redeemed this parcel of land, which had been mortgaged by Angadiyil Valiyaveettil Thommy, and restored it to the family properties.</p>
+
+                    <p>While thus deeply engaged in family affairs, Mathai departed this earthly life in the year 1812 at the Valiyaveedu in Kanjirapally Angadi. It is understood that Mathai passed away at the young age of only thirty-three. Mathai&rsquo;s wife Mariya, of the Mukkatt family, raised all five fatherless sons independently, without relying on others. When her sons reached marriageable age, she arranged their marriages into well-established traditional families befitting the family&rsquo;s standing. Descendants ought forever to remember Mariya with gratitude and love for the decisive role she played in sustaining and caring for the family. Having spent her later years under the loving care of her sons, Mariya passed away in 1838 at the Kallarackal house in Angadi, as recorded in the family&rsquo;s list of the departed.</p>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="Kanjirapally_Kallarackal_Ittiavirah.html" class="footer-link">&larr; 2nd Generation (Ittiavirah)</a>
+                    <a href="KallarackalHeritageTree.html" class="footer-link">Return to Heritage Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
