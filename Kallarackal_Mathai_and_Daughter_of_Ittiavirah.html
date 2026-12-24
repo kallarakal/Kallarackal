@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kallarackal Mathai &amp; Daughter of Ittiavirah — Ancestral History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.25em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider between Malayalam and English */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-link {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .english-section {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KallarackalHeritageTree.html" class="nav-btn" title="Back to Kallarackal Heritage Tree">
+                &larr; Heritage Tree
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Kallarackal Mathai &amp; Daughter of Ittiavirah</h1>
+            <p>Ancestral History of the Kallarackal Family in Kanjirapally</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Kanjirapally</p>
+                <h2>Aruvithura Kallarackal Mathai &amp; Naduvile Valiyaveettil Ittiavirah&rsquo;s Second Daughter</h2>
+                <p class="doc-subtitle">Origins of the Kallarackal Family in Kanjirapally (First &amp; Second Generations)</p>
+
+                <div class="timeline-strip">
+                    <span><strong>1735</strong> &mdash; Marriage &amp; Settlement at Naduvile Valiyaveedu</span>
+                    <span><strong>1778</strong> &mdash; Marriage of Son Ittiavirah at Aruvithura</span>
+                    <span><strong>1780</strong> &mdash; Smallpox Outbreak in Aruvithura</span>
+                    <span><strong>1809</strong> &mdash; Passing of Ittiavirah</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original History -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>കാഞ്ഞിരപ്പള്ളി കല്ലറയ്ക്കൽ കുടുംബചരിത്രം</h3>
+                </div>
+
+                <div class="prose">
+                    <p>കാഞ്ഞിരപ്പള്ളി നടുവിലെ വലിയവീട്ടിലെ ഇട്ടിയവിരാ അപ്പൂപ്പൻ ആവശ്യപ്രകാരം അരുവിത്തുറ കല്ലറയ്ക്കൽ കുടുംബത്തിലെ വർക്കി എന്ന ആളിൻറെ പുത്രനായ മത്തായിയേക്കൊണ്ടു്, അദ്ദേഹത്തിൻറെ രണ്ടാമത്തെ പുത്രിയെ വിവാഹം ചെയ്യിക്കുകയും ദത്തവകാശമായി നടുവിലെ വലിയവീട്ടിൽ താമസിപ്പിക്കുകയും ചെയ്തു. 18-ാം നൂററാണ്ടിൻറെ മൂന്നാം ദശകത്തിൽ (1735) നടന്ന പ്രസ്തുത വിവാഹത്തിനു് ഇട്ടിയവിരാ അപ്പൂപ്പൻറെ ആദ്യപുത്രിയും അവരുടെ ഭർത്താവായ ഉണിച്ചറിയയും പ്രേരണ ചെലുത്തിയെന്നുള്ളതും സ്മരണീയമത്രെ.</p>
+
+                    <p>ടി മത്തായി കാഞ്ഞിരപ്പള്ളി അങ്ങാടിയിലെ വലിയവീട്ടിൽ പാർത്തുതുടങ്ങിയതുമുതൽ തൻറെ പിതൃ കുടുംബനാമമാണു് അഭിമാനകരമെന്നു കരുതി, എല്ലാവിധ എഴുത്തു കുത്തുകളിലും പ്രമാണ രേഖകളിലും കല്ലറയ്ക്കൽ എന്ന കുടുംബനാമം ഉപയോഗിച്ചുവന്നു. ഇങ്ങനെയുള്ള നടപടി വലിയവീടുകളെ തമ്മിൽ തിരിച്ചുപറയേണ്ട സന്ദർഭങ്ങളിൽ അയൽക്കാർക്കു സഹായമായിത്തീർന്നു. അങ്ങനെ കാഞ്ഞിരപ്പള്ളി അങ്ങാടിയിലെ നടുവിലെ വലിയ വീടിനു പുരാതന കുടുംബനാമമായ “കല്ലറയ്ക്കൽ” എന്ന പരിവർത്തനനാമോഭാവത്തിനു് മത്തായിയപ്പൂപ്പൻ കാരണക്കാരനായി. പ്രസ്തുത മത്തായി മുതലുള്ള തലമുറകളാണ് ഈ ചരിത്രത്തിലെ പ്രതിപാദനവിഷയം. അല്ലാതെ പിതൃകുടുംബത്തിൻറെയോ, മാതൃകുടുംബത്തിൻറെയോ ചരിത്രങ്ങളല്ല.</p>
+
+                    <p>പരിവർത്തനനാമ കല്ലറയ്ക്കൽ കുടുംബത്തിൻറെ സ്ഥാപകനായ മത്തായി അപ്പൂപ്പൻറെ, പുത്രനായ ഇട്ടിയവിരായെ മാത്രമേ രണ്ടാംതലമുറക്കാരനായി പിൻഗാമികൾക്കു മനസ്സിലാക്കുവാൻ സാധിക്കുന്നുള്ളൂ. ശിശുപ്രായത്തിൽതന്നെ കുഞ്ഞുങ്ങൾ മരിച്ചു പോയിട്ടുണ്ടെങ്കിൽ അതു മനസ്സിലാക്കുവാൻ രേഖകളില്ല. മത്തായി അപ്പൂപ്പൻറെ ഭാരൃ അധികം താമസിയാതെ മരണം പ്രാപിച്ചതിനാൽ അപ്പൂപ്പൻ പുത്രനായ ഇട്ടിയവിരായോടൊത്തു കാഞ്ഞിരപ്പള്ളിയിൽ താമസിച്ചിരുന്നു. ക്രിസ്തുവർഷം 18-ാംനൂറ്റാണ്ടിൻറെ അവസാനകാലങ്ങളിൽ, അരുവിത്തുറ താമസിച്ചിരുന്ന ഉണിച്ചെറിയ പരലോകപ്രാപ്തനായി.</p>
+
+                    <p>ജേഷ്ഠൻറെ ഭാരൃയേയും മൂന്നു സന്താനങ്ങളേയും സംരക്ഷിക്കേണ്ട ചുമതലകൂടി നേരിട്ടതിനാൽ മത്തായി അപ്പൂപ്പൻ കാഞ്ഞിരപ്പള്ളിയിലെ വീടുംപൂട്ടി, പുത്രനായ ഇട്ടിയവിരായേയും കൊണ്ടു് അരുവിത്തുറയെത്തി. ജ്യേഷ്ഠൻറെ കുടുംബകാരൃങ്ങൾ അന്വേഷിക്കുന്നതോടൊപ്പം കാഞ്ഞിരപ്പള്ളിയിലെ വസ്തുവകകൾ അന്വേഷിക്കുന്നതിലും അദ്ദേഹം മടി കാണിച്ചിരുന്നില്ല. ക്രിസ്തുവർഷം 1778-ൽ അരുവിത്തുറ കല്ലറയ്ക്കൽവീട്ടിൽ വച്ചു് ഇട്ടിയവിരായുടെ വിവാഹം നടന്നതായി കരുതപ്പെടുന്നു. ഇങ്ങനെ മത്തായി അപ്പൂപ്പനും, പുത്രനായ ഇട്ടിയവിരായും, മരിച്ചു പോയ ഉണിച്ചെറിയയുടെ ഭാരൃയയും സന്താനങ്ങളും അരുവിത്തുറ കല്ലറയ്ക്കൽ കഴിഞ്ഞുകൂടി.</p>
+
+                    <p>ഇങ്ങനെ പാർത്തുവന്ന കാലത്തു് (18-ാംനൂററാണ്ടിൽ) മത്തായി അപ്പൂപ്പൻ അരുവിത്തുറ കല്ലറയ്ക്കൽ വീട്ടിൽവച്ചു മൃതിയടഞ്ഞു. അദ്ദേഹത്തിൻറെ മരണശേഷവും, ഇട്ടിയവിരായും പിതൃ സഹോദര പുത്രന്മാരും അരുവിത്തുറത്തന്നെ കഴിഞ്ഞുകൂടി. ക്രിസ്തുവഷം 1780-ൽ അരുവിത്തുറയിൽ മാരകമായ മസൂരിരോഗം പിടിപെട്ടു. പ്രതിദിനം വളരെപ്പേർ മൃതിയടഞ്ഞു. വൃദ്ധയായ മാതാവിനേയും കൂട്ടിക്കൊണ്ടു് ഉണിച്ചെറിയയുടെ സന്താനങ്ങളും, ഇട്ടിയവിരായും, അവരുടെ സഹോദരിയുടെ ഭർതൃ ഗ്രഹമായ അമ്പാറെ “തെക്കേൽ” എന്ന വീട്ടിലേയ്ക്കും താല്ക്കാലികമായി താമസം മാററി.</p>
+
+                    <p>ഭരണങ്ങാനത്തു്, ആനക്കല്ലുങ്കൽ പള്ളി ഇടവകയിൽ ഉൾപ്പെട്ട അമ്പാറെ “തെക്കേൽ” എന്ന വീട്ടിൽ താമസിക്കുന്ന കാലങ്ങളിൽ അമ്മൂമ്മയ്ക്കു് വാർദ്ധക്യസഹജമായ ക്ഷീണം കലശലാവുകയും ചെയ്തു. തൻറെ സന്താനങ്ങളേയും, സഹോദരീപുത്രനായ ഇട്ടിയവിരായേയും, അരികിൽ വിളിച്ചു്, തനിക്കു് തീരെ സുഖമില്ലെന്നും, “എൻറെ സഹോദരിയുടെയും, നിങ്ങളുടെ പിതാക്കന്മാരുടേയും മരണത്തെക്കുറിച്ചാലോചിച്ചാൽ എൻറെ മരണവും ആസന്നമായിരിക്കുന്നതായി ഞാൻ മനസ്സിലാക്കുന്നു” എന്നും അവർ പറഞ്ഞു.</p>
+
+                    <p>“എൻറെ മരണം യഥാർത്ഥമായി ഭവിക്കുമ്പോൾ മൃതശരീരം ഭർത്താവിൻറെ ഇടവകപ്പള്ളിയായ അരുവിത്തുറപ്പള്ളിയിലോ, എൻറെ പിതാക്കന്മാരുടെ പള്ളിയായ കാഞ്ഞിരപ്പള്ളിയിലോ മാത്രമേ സംസ്കരിക്കാവൂ” എന്നും അവർ നിർദ്ദേശിക്കുകയുണ്ടായി.</p>
+
+                    <p>രണ്ടുമൂന്നു ദിവസത്തിനുള്ളിൽ അമ്മൂമ്മയുടെ അസുഖം വർദ്ധിക്കുകയുണ്ടായി. അമ്മൂമ്മയുടെ പിതൃകുടുംബമായ കാഞ്ഞിരപ്പള്ളി വലിയവീടിൻറെ ഉപശാഖകളിലെയും, ഭത്രു കുടുംബമായ അരുവിത്തുറ കല്ലറക്കൽ കടുംബത്തിൻറെ ശാഖകളിലെയും അംഗങ്ങൾ ഭരണങ്ങാനത്തെത്തിച്ചേർന്നു.</p>
+
+                    <p>അറിയിപ്പനുസരിച്ചും, പറഞ്ഞുകേട്ടും എത്തിച്ചേർന്ന ബന്ധുമിത്രാദികളുടെയും, അയൽക്കാരുടെയും, സാന്നിദ്ധ്യത്തിൽ, പ്രാർത്ഥനാനിരതമായ അന്തരീക്ഷത്തിൽ, അമ്മൂമ്മ ഇഹലോകവാസം വെടിഞ്ഞു.</p>
+
+                    <p>അമ്മൂമ്മയുടെ മരണശേഷം കബറടക്കത്തെയും, അതു സംബന്ധിച്ച് അമ്മൂമ്മ നൽകിയ മരണശാസനത്തെയും കുറിച്ചു് ആലോചനകൾ നടന്നു. അരുവിത്തുറത്തന്നെ ശവമടക്കണമെന്നു് അമ്മൂമ്മയുടെ ഭർത്രു കുടുംബക്കാരും, കാഞ്ഞിരപ്പള്ളിയിൽ അടക്കണമെന്നു് പിത്രുകുടുംബക്കാരും വാദിച്ചു. അരുവിത്തുറയിലെ മസൂരി രോഗത്തിനു് അറുതി വരാത്തതുകാരണം, അവിടെവെച്ചു് ശവമടക്കും അടിയന്തിരങ്ങളും നടത്തിയാൽ അതു കൂടുതൽ അപകടങ്ങൾക്കു് വഴിതെളിക്കുമെന്നതായിരുന്നു കാഞ്ഞിരപ്പള്ളിക്കാരുടെ വാദം. അവസാനം അമ്മൂമ്മയുടെ സന്താനങ്ങളും, ഇട്ടിയവിരായും കൂടി ഒരു തീരുമാനമെടുത്തു. അരുവിത്തുറയിലെ വസൂരിരോഗത്തിനു് കുറവു സംഭവിക്കാത്ത പരിതസ്ഥിതിയിൽ ശവമടക്കു് കാഞ്ഞിരപ്പള്ളിയിൽത്തന്നെ നടത്താമെന്നുള്ളതായിരുന്നു ആ തീരുമാനം. ഭർത്രുകുടുംബക്കാർ പ്രസ്തുത തീരുമാനത്തെ ആക്ഷേപിച്ചു.</p>
+
+                    <p>എങ്കിലും, എല്ലാവരും കൂടി അമ്മൂമ്മയുടെ മൃതശരീരം കാഞ്ഞിരപ്പള്ളിയിൽ കൊണ്ടുവന്നു. അമ്മൂമ്മയുടെ പിതൃ സഹോദരവീടുകളിൽപ്പെട്ട “പുത്തൻപുര” യിൽ വീട്ടിൽ മൃതദേഹം കിടത്തുകയുംചെയ്തു. തത്സമയം അമ്മൂമ്മയുടെ പിത്രുശാഖാ കുടുംബങ്ങളിലെ എല്ലാ ഉപശാഖക്കാരും അരുവിത്തുറയുള്ള ഭർത്രു കുടുംബവിഭാഗങ്ങളിലെ ആളുകളും, അയല്ക്കാരും ചേർന്നു് അമ്മൂമ്മയുടെ മൃതശരീരത്തിൽ 42 മുറിത്തുണികൾ ഇടുകയുണ്ടയതായി ഐതിഹൃം പറയുന്നു. താമസിയാതെ എല്ലാവരുംകൂടി മൃതശരീരം പള്ളിയകത്തു അടക്കം ചെയ്തു. ഇതു ക്രിസ്തുവർഷം 1825-ാമാണ്ടുമാത്രമുണ്ടായ പുത്തൻപള്ളിയിലല്ലെന്നും, പഴയപള്ളിയിലാണെന്നും പ്രത്യേകം പറയേണ്ടതില്ലല്ലോ.</p>
+
+                    <p>അമ്മൂമ്മയുടെ പിതൃസഹോദര കുടുംബക്കാർ അവരുടെ മൃതദേഹം കാഞ്ഞിരപ്പള്ളിയിൽ കൊണ്ടുവന്നു അടക്കുന്നതിനു കാണിച്ച താല്പരൃങ്ങളും, പരിശ്രമങ്ങളും പ്രത്യേകം സ്മരണീയമാണു്. ഇതിനുശേഷം പന്ത്രണ്ടു കൊല്ലമായി പൂട്ടിയിട്ടിരുന്ന നടുവിലെ വലിയ വീടായിരുന്ന പരിവർത്തനനാമ കല്ലറയ്ക്കൽ ഭവനത്തിൽ വച്ചു് ശേഷാടിയന്തിരങ്ങൾ നടത്തുകയുണ്ടായി.</p>
+
+                    <p>അരുവിത്തുറ അങ്ങാടിയിലെ വസൂരിരോഗത്തിനു കുറവു സംഭവിക്കാഞ്ഞതുമൂലം, ഇരു സഹോദരസന്താനങ്ങളും, കുറേദിവസംകൂടി കാഞ്ഞിരപ്പള്ളിയിൽ താമസിക്കുകയുണ്ടായി.</p>
+
+                    <p>കുറേ കാലങ്ങൾക്കുശേഷം, ഉണിച്ചെറിയയുടെ സന്താനങ്ങൾ അരുവിത്തുറ കല്ലറയ്ക്കൽ കുടുംബത്തിലേക്കു തിരിച്ചുപോയി. അവരുടെ സന്താന പരമ്പരയിൽപെട്ടവരായി പലരും ഇന്നുണ്ടു്. “കോന്തിയടത്തു്” വീട്ടുകാരും തിടനാട്ടു പാർത്തു വന്ന “മംഗലത്തു്” വീട്ടുകാരും അവരുടെ പിൻഗാമികളാണ്. ഇക്കാലത്തു പൊട്ടങ്കുളത്തു വീട്ടുകാരെന്നറിയപ്പെടുന്ന, കാഞ്ഞിരപ്പള്ളിയിൽ തമ്പലയ്ക്കാട്ടു മുറിയിൽപ്പെട്ട മഞ്ഞപ്പള്ളി ചേരിക്കലിൽ നിന്നും സ്ഥലം വാങ്ങി വീടുകൾ പണിയിച്ചും ദേഹണ്ഡങ്ങൾ ചെയ്തും പാർത്തുവന്നവരും, ഉണിച്ചെറിയയുടെ സന്തതിപരമ്പരയിൽപ്പെട്ടവർതന്നെ. കൂടാതെ മുണ്ടക്കയത്തിനു സമീപമുള്ള പറത്താനം ചേരിക്കലിലും, പെരുവന്താനത്തുള്ള മേലോരം എസ്റ്റേററിലും മറ്റും തേയിലത്തോട്ടങ്ങളും, ഫാക്ടറികളും ഉണ്ടാക്കിയും, പ്രശസ്തമായ നിലയിൽ “വർക്കുഷാപ്പുകൾ” നടത്തിയും വരുന്ന, പൊട്ടങ്കുളത്തു വീട്ടകാരും അരുവിത്തുറ കല്ലറയ്ക്കൽ കുടുംബത്തിലെ പിൻഗാമികൾ തന്നെ.</p>
+
+                    <p>കല്ലറയ്ക്കൽ കുടുംബത്തിലെ രണ്ടാം തലമുറക്കാരനായ ഇട്ടിയവിരാ കാഞ്ഞിരപ്പള്ളിയിൽ പാർത്തുവന്നകാലത്ത് മത്തായി എന്നു പേരുള്ള ഒരു സന്താനം മാത്രമേ ജനിച്ചുള്ളു. എന്നാൽ ഈ കുട്ടിയുടെ ജനനത്തിനു മുൻപോ, ജനനശേഷമോ ഏതെങ്കിലും സന്താനങ്ങൾ ജനിക്കുകയും ശിശുപ്രായത്തിൽതന്നെ മരിച്ചുപോവുകയും ചെയ്തിട്ടുണ്ടെങ്കിൽ, അത് മനസ്സിലാക്കുവാൻ മാർഗ്ഗങ്ങളൊന്നുമില്ല. ക്രിസ്തുവർഷം 1809-ൽ ഇട്ടിയവിരായും പരലോകപ്രാപ്തനായി.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>At the request of Grandfather Ittiavirah of Naduvile Valiyaveedu in Kanjirapally, his second daughter was given in marriage to Mathai, son of Varkey of the Aruvithura Kallarackal family, and Mathai was settled in Naduvile Valiyaveedu with rights of adoption (<em>dathavakasha</em>). It is also noteworthy that Grandfather Ittiavirah&rsquo;s eldest daughter and her husband Unnicheria played an instrumental role in encouraging this marriage, which took place in the third decade of the 18th century (1735).</p>
+
+                    <p>From the time the said Mathai began residing at Valiyaveedu in Kanjirapally Angadi, considering his paternal family name to be a matter of pride, he consistently used the family name &ldquo;Kallarackal&rdquo; in all correspondence and official documents. This practice proved helpful to the neighbors whenever it was necessary to distinguish between the various Valiyaveedu households. Thus, Grandfather Mathai became the reason why Naduvile Valiyaveedu in Kanjirapally Angadi acquired the transformed family name &ldquo;Kallarackal,&rdquo; derived from his ancient lineage. The generations descending from this Mathai are the subject matter of this history, rather than the histories of his paternal or maternal families.</p>
+
+                    <p>Of Grandfather Mathai, the founder of the newly named Kallarackal family, descendants are able to identify only his son Ittiavirah as the second generation. If any children had died in infancy, there are no records to ascertain it. Since Grandfather Mathai&rsquo;s wife passed away not long afterward, Grandfather Mathai lived in Kanjirapally together with his son Ittiavirah. Toward the closing years of the 18th century AD, Unnicheria, who lived in Aruvithura, passed away.</p>
+
+                    <p>Faced with the added responsibility of caring for his elder brother&rsquo;s wife and three children, Grandfather Mathai locked up his house in Kanjirapally and moved to Aruvithura, taking his son Ittiavirah with him. While looking after his elder brother&rsquo;s family affairs, he showed no hesitation in also tending to the family properties in Kanjirapally. It is believed that Ittiavirah&rsquo;s marriage took place in AD 1778 at the Aruvithura Kallarackal house. Thus, Grandfather Mathai, his son Ittiavirah, and the wife and children of the late Unnicheria lived together at Aruvithura Kallarackal.</p>
+
+                    <p>While living there in this manner (in the 18th century), Grandfather Mathai passed away at the Aruvithura Kallarackal house. Even after his death, Ittiavirah and his paternal cousins continued to live in Aruvithura. In AD 1780, a deadly outbreak of smallpox struck Aruvithura, and many people died each day. Taking their elderly mother along with them, Unnicheria&rsquo;s children and Ittiavirah temporarily relocated to the house named &ldquo;Thekkel&rdquo; in Ampara, the marital home of their sister.</p>
+
+                    <p>While residing at the &ldquo;Thekkel&rdquo; house in Ampara, within the Anakkallunkal Church parish of Bharananganam, the grandmother&rsquo;s age-related frailty grew severe. Calling her children and her sister&rsquo;s son Ittiavirah to her side, she told them that she was very unwell and said: &ldquo;When I think of the passing of my sister and of your fathers, I realize that my own death is also near.&rdquo;</p>
+
+                    <p>She further instructed them: &ldquo;When my death actually comes, my mortal remains must be buried only at my husband&rsquo;s parish church, Aruvithura Church, or at the church of my forefathers, Kanjirapally Church.&rdquo;</p>
+
+                    <p>Within two or three days, the grandmother&rsquo;s illness worsened. Members from the sub-branches of her paternal family, Kanjirapally Valiyaveedu, as well as from the branches of her husband&rsquo;s family, Aruvithura Kallarackal, arrived in Bharananganam.</p>
+
+                    <p>In a prayerful atmosphere, in the presence of relatives, friends, and neighbors who had gathered upon receiving word or hearing the news, the grandmother departed this earthly life.</p>
+
+                    <p>After the grandmother&rsquo;s passing, discussions were held regarding her burial and the dying wish she had left concerning it. Her husband&rsquo;s family argued that she should be buried in Aruvithura itself, whereas her paternal family argued that she should be buried in Kanjirapally. The Kanjirapally relatives contended that since the smallpox epidemic in Aruvithura had not yet ended, holding the burial and funeral rites there would expose everyone to greater danger. Finally, the grandmother&rsquo;s children and Ittiavirah together reached a decision: given that the smallpox outbreak in Aruvithura showed no sign of subsiding, the burial would take place in Kanjirapally. Her husband&rsquo;s family criticized this decision.</p>
+
+                    <p>Nevertheless, everyone together brought the grandmother&rsquo;s body to Kanjirapally and laid it in state at &ldquo;Puthenpura,&rdquo; one of the houses belonging to her paternal uncles&rsquo; family. Tradition recounts that on that occasion, members of all the sub-branches of her paternal lineage, members of her husband&rsquo;s family from Aruvithura, and neighbors together placed 42 pieces of ceremonial burial cloth (<em>murithuni</em>) upon her body. Shortly thereafter, all of them together interred her remains inside the church. Needless to say, this took place in the Old Church (<em>Pazhayapally</em>), and not in the New Church (<em>Puthenpally</em>), which was only constructed in AD 1825.</p>
+
+                    <p>The keen interest and dedicated efforts shown by her paternal uncles&rsquo; families in bringing her body to Kanjirapally for burial are especially memorable. Following this, the post-funeral rites (<em>sheshadiyanthirangal</em>) were conducted at the newly named Kallarackal house&mdash;formerly Naduvile Valiyaveedu&mdash;which had remained locked up for twelve years.</p>
+
+                    <p>Because the smallpox epidemic in Aruvithura Angadi had still not abated, the children of both brothers remained in Kanjirapally for several more days.</p>
+
+                    <p>After some time, Unnicheria&rsquo;s children returned to the Aruvithura Kallarackal family home. Many belonging to their lineage live today. The &ldquo;Konthiyadathu&rdquo; family and the &ldquo;Mangalathu&rdquo; family, who settled in Thidanadu, are their descendants. Those known today as the Pottamkulam (Pottankulathu) family&mdash;who purchased land in Manjappally Cherikkal in the Thampalakkadu division of Kanjirapally, built homes, cultivated the land, and settled there&mdash;also belong to Unnicheria&rsquo;s lineage. Furthermore, the Pottamkulam family members who established tea plantations and factories at Parathanam Cherikkal near Mundakayam, Meloram Estate in Peruvanthanam, and elsewhere, and who famously operate &ldquo;workshops,&rdquo; are likewise descendants of the Aruvithura Kallarackal family.</p>
+
+                    <p>While Ittiavirah, the second generation of the Kallarackal family, was living in Kanjirapally, only one child, named Mathai, was born to him. However, if any children were born before or after this child and died in infancy, there is no way of knowing. In AD 1809, Ittiavirah too passed away.</p>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <a href="KallarackalHeritageTree.html" class="footer-link">&larr; Return to Kanjirapally, Kallarakal, Anathanam Family Tree</a>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
