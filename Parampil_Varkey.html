@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parampil Varkey (Parampil Varkeychan) (1894–1960) — Seventh Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History & Tree Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3,
+        .tree-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Family Tree Section */
+        .tree-caption {
+            text-align: center;
+            margin: -8px 0 18px;
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tree-frame {
+            background: #f9f3e6;
+            border: 2px solid rgba(175, 129, 51, 0.55);
+            border-radius: 6px;
+            padding: 14px 10px 10px;
+            box-shadow: inset 0 0 24px rgba(175, 129, 51, 0.08);
+            overflow-x: auto;
+        }
+
+        .family-tree-svg {
+            display: block;
+            width: 100%;
+            min-width: 680px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .family-tree-svg .tree-line {
+            stroke: #af8133;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .family-tree-svg rect {
+            rx: 8;
+            ry: 8;
+            stroke-width: 2.3;
+        }
+
+        .family-tree-svg .node-male {
+            fill: #eef5fa;
+            stroke: #5d88a4;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-female {
+            fill: #faf0f2;
+            stroke: #bc7585;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-focal {
+            fill: #fdf5e1;
+            stroke: #af8133;
+            stroke-width: 2.8;
+            filter: drop-shadow(0 4px 8px rgba(60, 40, 18, 0.18));
+        }
+
+        .family-tree-svg text {
+            user-select: none;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .focal-title {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-sub {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10.8px;
+            font-weight: 600;
+            fill: #5a4029;
+        }
+
+        .family-tree-svg .node-detail {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10.2px;
+            font-style: italic;
+            fill: #6e5239;
+        }
+
+        .family-tree-svg a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .family-tree-svg a.node-link rect {
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+
+        .family-tree-svg a.node-link:hover rect {
+            filter: brightness(0.95) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            stroke-width: 3.1;
+        }
+
+        .family-tree-svg a.node-link:hover .node-title {
+            text-decoration: underline;
+            fill: #000000;
+        }
+
+        .tree-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .swatch-male {
+            background: #eef5fa;
+            border: 1.8px solid #5d88a4;
+        }
+
+        .swatch-female {
+            background: #faf0f2;
+            border: 1.8px solid #bc7585;
+        }
+
+        .swatch-focal {
+            background: #fdf5e1;
+            border: 1.8px solid #af8133;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .tree-frame {
+                border-color: #999999 !important;
+                background: #ffffff !important;
+            }
+            .family-tree-svg {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="ValiyaKallarakalIttiavirah.html" class="nav-btn" title="Back to Heritage Tree">
+                &larr; Heritage Tree
+            </a>
+            <a href="Ittiavirah_Parampil.html" class="nav-btn" title="Read Sixth Generation History">
+                6th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Parampil Varkey (Parampil Varkeychan) (1894&ndash;1960)</h1>
+            <p>Fourth &amp; Youngest Son of Parampil Ittiavirah &bull; Seventh Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <a href="#family-tree" class="nav-btn" title="Jump to Family Tree">Family Tree</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Seventh Generation</p>
+                <h2>Parampil Varkey (Parampil Varkeychan) (1894&ndash;1960)</h2>
+                <p class="doc-subtitle">Fourth &amp; Youngest Son of Parampil Ittiavirah &bull; Parampil &amp; Valiya Nedungattil</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Feb 15, 1894</strong> &mdash; Born</span>
+                    <span><strong>Wife</strong> &mdash; Eli (Eldest d/o Pallivathukkal Ittiavirah)</span>
+                    <span><strong>4 Children</strong> &mdash; Anna, Ittiavirah, Mariyamma &amp; Eliamma</span>
+                    <span><strong>Dec 25, 1960</strong> &mdash; Passed Away (Christmas Day)</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>പറമ്പിൽ വർക്കിയച്ചൻ</h3>
+                </div>
+
+                <div class="prose">
+                    <p>ഇട്ടിരായുടെ പുത്രന്മാരിൽ നാലാമനായ വർക്കി 1894 ഫെബ്രുവരി 15-ാം തീയതി ഭൂജാതനായി. വിദ്യാഭ്യാസാനന്തരം പള്ളിവാതുക്കൽ ഇട്ടിയവിരായുടെ മുത്ത പുത്രി ഏലിയെ വിവാഹംചെയ്തു. ആദ്യകാലങ്ങളിൽ പറമ്പിൽ കുടുംബത്തുതന്നെ പാർക്കുകയും, പിതാവിൻറെ നിര്യാണശേഷം അമ്മയുമൊത്ത് കുടുംബസഹിതം മണ്ണാർക്കയത്തിനടുത്ത് വലിയനെടുങ്ങാട്ടിലുള്ള പുരയിടത്തിൽ ഒരു വീടു് പണികഴിപ്പിച്ചു് അങ്ങോട്ടു താമസമായി. എട്ടാം തലമുറക്കാരായി നാലു സന്താനങ്ങൾ അവർക്കു് ഉണ്ടായി. അന്ന, ഇട്ടിയവിരാ എന്നിവർ പറമ്പിൽ കുടുംബത്തുവച്ചുതന്നെയും, മറിയ, ഏലി എന്നിവർ മണ്ണാറക്കയം പുരയിടത്തിൽ വന്നശേഷവും ഉണ്ടായവരാണു്.</p>
+
+                    <p>ആദ്യപുത്രിയായ അന്നയെ 1932 മകരം 2-ാം തീയതി അരുവിത്തുറയിലുള്ള വലിയവീട്ടിൽ വള്ളിക്കാപ്പിൽ വർക്കി എന്ന ആളിന്റെ പുത്രൻ ദേവസ്യാ വിവാഹം കഴിച്ചു. അവർ ഇപ്പോൾ കരുവാരകുണ്ടിൽ താമസിക്കുന്നു. അവർക്കു് 4 മക്കൾ ഉണ്ടു്.</p>
+
+                    <p>മകൻ ഇട്ടിയവിരാ 1941-ൽ കരിപ്പാപ്പറമ്പിൽ ചാക്കോച്ചൻറെ മകൾ അക്കാമ്മയെ വിവാഹം കഴിച്ചു. ഇട്ടിയവിരായ്ക്കു് ബെററി (ഏലി), ടെസി (ത്രസ്യാ), ജോർജ്ജ് (വിജയൻ), ജേക്കബ് (ശശി) എന്നു് 4 മക്കൾ ഉണ്ടു്.</p>
+
+                    <p>മൂത്ത മകൾ ബെററിയെ 1968-ൽ ചേർപ്പുങ്കൽ ചെമ്പകമററം ചാക്കോച്ചൻറ മൂത്തപുത്രൻ തോമസ് വിവാഹം ചെയ്തു. അവർ സ്വന്തമായി ഡയറി ഫാം നടത്തി കോഴിക്കോട്ടു പെരുവയൽ എന്ന സ്ഥലത്തു സ്ഥിരതാമസമാണു്.</p>
+
+                    <p>ഇട്ടിരായുടെ രണ്ടാമത്തെ മകൾ ടെസിയെ 1974-ൽ പ്രസ്തത തോമസിന്റെ ഇളയ അനുജൻ സക്കറിയാസ് വിവാഹം ചെയ്തു. ഇരുവരും ബാംഗളൂർ ജോലിയായി താമസിക്കുന്നു.</p>
+
+                    <p>ഇട്ടിയവിരായുടെ മക്കളിൽ മൂന്നാമത്തെയാൾ വിജയൻ ബോംബയിൽനിന്നു കാറററിംഗ് ടെക്നോളജി പാസ്സായി അവിടെത്തന്നെ കുറച്ചുനാൾ ജോലി നോക്കിയശേഷം ഉപരി പഠനത്തിനായി ആസ്ടൃയായിൽ പോയി, അവിടെത്തന്നെ ജോലിയിൽ പ്രവേശിച്ചിരിക്കയാണു്.</p>
+
+                    <p>ഇളയ പുത്രൻ ശശി പിതാവിനോടൊത്ത് കുടുംബജോലികൾ നോക്കി വീട്ടിൽതന്നെ കഴിയുന്നു.</p>
+
+                    <p>വർക്കിയുടെ രണ്ടാമത്തെ പുത്രി മറിയാമ്മയെ അമ്പാറ മനയ്ക്കൽ ദേവസ്യായുടെ മകൻ തോമസ് വിവാഹം ചെയ്തു. ഇവർക്കു് 6 പെണ്ണും ഒരാണും മക്കളായുണ്ടു്. അവർ നീലമ്പൂർ സ്ഥിരതാമസമാക്കിയിരിക്കയാണു്.</p>
+
+                    <p>ഇളയ പുത്രി ഏലിയാമ്മയെ (കുഞ്ഞേലിമ്മ) പ്രവിത്താനം ഔസേപ്പുപറമ്പിൽ ദേവസ്യായുടെ മകൻ മത്തായി വിവാഹം ചെയ്തു. അവർക്കു് 4 പുത്രന്മാരും പുത്രികളും സന്താനങ്ങളായുണ്ടു്. ബിസിനസ് പ്രമാണിച്ചു് ഇവർ എറണാകുളത്തു് താമസമാക്കിയിരിക്കയാണു്.</p>
+
+                    <p>വർക്കി മണ്ണാറക്കയത്തുനിന്നു് വീണ്ടും പറമ്പിൽ കുടുംബത്തിൽവന്നു താമസമാക്കി. പ്രമേഹ രോഗബാധിതനായി ചികിത്സയിൽ കഴിയവെ 1960-ൽ ക്രിസ്തമസ്സ് ദിവസം നിര്യാതനായി. വർക്കിയുടെ ഏകപുത്രൻ ഇട്ടിയവിരായും കുടുംബവും അമ്മയോടൊത്ത് പറമ്പിൽ കുടുംബത്തിൽതന്നെ താമസിക്കുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Parampil Varkey (Parampil Varkeychan) &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Varkey (Varkeychan), the fourth son of Ittiavirah (Ittira), was born on February 15, 1894. After completing his education, he married Eli, the eldest daughter of Pallivathukkal Ittiavirah. In his early years, he resided at the Parampil family home itself; after his father&rsquo;s passing, he built a house on the property at Valiya Nedungattil near Mannarakkayam and moved there with his mother and family. Four children of the eighth generation were born to them: Anna and Ittiavirah were born at the Parampil family home, while Mariya and Eli were born after moving to the Mannarakkayam property.</p>
+
+                    <p>His eldest daughter, Anna, was married on Makaram 2, 1932, to Devasya, son of Valiyaveettil Vallikkappil Varkey of Aruvithura. They now live in Karuvarakundu and have four children.</p>
+
+                    <p>His son, Ittiavirah, married Accamma, daughter of Karippaparampil Chackochan, in 1941. Ittiavirah has four children: Betty (Eli), Tessy (Thresya), George (Vijayan), and Jacob (Sasi).</p>
+
+                    <p>His eldest daughter, Betty, was married in 1968 to Thomas, the eldest son of Chempakamattam Chackochan of Cherpunkal. Running their own dairy farm, they have settled permanently at Peruvayal in Kozhikode.</p>
+
+                    <p>Ittiavirah&rsquo;s second daughter, Tessy, was married in 1974 to Zacharias, the younger brother of the aforementioned Thomas. Both of them live and work in Bangalore.</p>
+
+                    <p>Vijayan, the third of Ittiavirah&rsquo;s children, graduated in Catering Technology from Bombay, worked there for some time, and then went to Austria for higher studies, where he has taken up employment.</p>
+
+                    <p>His youngest son, Sasi, stays at home with his father, looking after the family affairs.</p>
+
+                    <p>Varkey&rsquo;s second daughter, Mariyamma (Mariya), married Thomas, son of Manaykkal Devasya of Ampara. They have six daughters and one son, and have settled permanently in Nilambur.</p>
+
+                    <p>His youngest daughter, Eliamma (Kunjelimma / Eli), married Mathai, son of Ousephuparampil Devasya of Pravithanam. They have four sons as well as daughters, and have settled in Ernakulam for business.</p>
+
+                    <p>Varkey later returned from Mannarakkayam to reside once again at the Parampil family home. While undergoing treatment for diabetes, he passed away on Christmas Day in 1960 (December 25, 1960). Varkey&rsquo;s only son, Ittiavirah, and his family continue to live with his mother at the Parampil ancestral home.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- Family Tree of Parampil Varkey (Parampil Varkeychan) -->
+            <section id="family-tree" class="history-section tree-section" lang="en">
+                <div class="section-heading">
+                    <h3>Family Tree of Parampil Varkey (Parampil Varkeychan)</h3>
+                </div>
+                <p class="tree-caption">Father above &bull; Parampil Varkeychan in the center &bull; Four children below (click any linked box to open its page)</p>
+
+                <div class="tree-frame">
+                    <svg class="family-tree-svg" viewBox="0 0 860 416" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Family Tree of Parampil Varkey (Parampil Varkeychan), son of Parampil Ittiavirah">
+                        <!-- Subtle Travancore Watermark -->
+                        <g opacity="0.12" pointer-events="none">
+                            <path d="M 60 115 Q 430 35 800 115" stroke="#af8133" stroke-width="2.2" fill="none" />
+                            <path d="M 60 124 Q 430 44 800 124" stroke="#af8133" stroke-width="1.2" stroke-dasharray="5,4" fill="none" />
+                            <g transform="translate(430, 398)">
+                                <path d="M -180 0 L 180 0" stroke="#b8860b" stroke-width="1.6" />
+                                <path d="M -125 6 L 125 6" stroke="#b8860b" stroke-width="1" />
+                                <circle cx="0" cy="0" r="4" fill="#b8860b" />
+                                <circle cx="-80" cy="0" r="2.5" fill="#b8860b" />
+                                <circle cx="80" cy="0" r="2.5" fill="#b8860b" />
+                            </g>
+                        </g>
+
+                        <!-- Connecting Lines -->
+                        <!-- Father to Parampil Varkeychan -->
+                        <line x1="430" y1="86" x2="430" y2="132" class="tree-line" />
+                        <!-- Parampil Varkeychan down to children bar -->
+                        <line x1="430" y1="210" x2="430" y2="254" class="tree-line" />
+                        <!-- Horizontal distribution bar across all 4 children -->
+                        <line x1="115" y1="254" x2="745" y2="254" class="tree-line" />
+                        <!-- Vertical drops to each of the 4 children -->
+                        <line x1="115" y1="254" x2="115" y2="294" class="tree-line" />
+                        <line x1="325" y1="254" x2="325" y2="294" class="tree-line" />
+                        <line x1="535" y1="254" x2="535" y2="294" class="tree-line" />
+                        <line x1="745" y1="254" x2="745" y2="294" class="tree-line" />
+
+                        <!-- Top Node: Father (Parampil Ittiavirah) -->
+                        <g>
+                            <a class="node-link" href="Ittiavirah_Parampil.html" xlink:href="Ittiavirah_Parampil.html" title="Open Parampil Ittiavirah (1849–1911)">
+                                <rect x="275" y="24" width="310" height="62" class="node-male" />
+                                <text x="430" y="51" text-anchor="middle" class="node-title">Parampil Ittiavirah</text>
+                                <text x="430" y="70" text-anchor="middle" class="node-sub">1849&ndash;1911 &bull; 6th Generation (Father)</text>
+                            </a>
+                        </g>
+
+                        <!-- Middle Node: Parampil Varkey / Varkeychan (Focal Person) -->
+                        <g>
+                            <rect x="200" y="132" width="460" height="78" class="node-focal" />
+                            <text x="430" y="158" text-anchor="middle" class="focal-title">Parampil Varkey (Parampil Varkeychan)</text>
+                            <text x="430" y="177" text-anchor="middle" class="node-sub">1894&ndash;1960 &bull; 7th Generation (4th &amp; Youngest Son)</text>
+                            <text x="430" y="196" text-anchor="middle" class="node-detail">m. Eli (d/o Pallivathukkal Ittiavirah) &bull; Parampil &amp; Valiya Nedungattil</text>
+                        </g>
+
+                        <!-- Bottom Nodes: 4 Children of Parampil Varkeychan (Linked to Under Construction pages) -->
+                        <!-- 1. Anna -->
+                        <g>
+                            <a class="node-link" href="ParampilVarkeychan_Anna.html" xlink:href="ParampilVarkeychan_Anna.html" title="Open Anna — Under Construction">
+                                <rect x="23" y="294" width="184" height="86" class="node-female" />
+                                <text x="115" y="323" text-anchor="middle" class="node-title">Anna</text>
+                                <text x="115" y="343" text-anchor="middle" class="node-sub">1st Daughter (m. 1932)</text>
+                                <text x="115" y="361" text-anchor="middle" class="node-detail">m. Devasya (Vallikkappil)</text>
+                            </a>
+                        </g>
+
+                        <!-- 2. Ittiavirah -->
+                        <g>
+                            <a class="node-link" href="ParampilVarkeychan_Ittiavirah.html" xlink:href="ParampilVarkeychan_Ittiavirah.html" title="Open Ittiavirah — Under Construction">
+                                <rect x="233" y="294" width="184" height="86" class="node-male" />
+                                <text x="325" y="323" text-anchor="middle" class="node-title">Ittiavirah</text>
+                                <text x="325" y="343" text-anchor="middle" class="node-sub">Only Son (m. 1941)</text>
+                                <text x="325" y="361" text-anchor="middle" class="node-detail">m. Accamma (Karippaparampil)</text>
+                            </a>
+                        </g>
+
+                        <!-- 3. Mariyamma (Mariya) -->
+                        <g>
+                            <a class="node-link" href="ParampilVarkeychan_Mariyamma.html" xlink:href="ParampilVarkeychan_Mariyamma.html" title="Open Mariyamma (Mariya) — Under Construction">
+                                <rect x="443" y="294" width="184" height="86" class="node-female" />
+                                <text x="535" y="323" text-anchor="middle" class="node-title">Mariyamma (Mariya)</text>
+                                <text x="535" y="343" text-anchor="middle" class="node-sub">2nd Daughter</text>
+                                <text x="535" y="361" text-anchor="middle" class="node-detail">m. Thomas (Manaykkal)</text>
+                            </a>
+                        </g>
+
+                        <!-- 4. Eliamma (Kunjelimma) -->
+                        <g>
+                            <a class="node-link" href="ParampilVarkeychan_Eliamma.html" xlink:href="ParampilVarkeychan_Eliamma.html" title="Open Eliamma (Kunjelimma) — Under Construction">
+                                <rect x="653" y="294" width="184" height="86" class="node-female" />
+                                <text x="745" y="323" text-anchor="middle" class="node-title">Eliamma (Kunjelimma)</text>
+                                <text x="745" y="343" text-anchor="middle" class="node-sub">3rd Daughter (Eli)</text>
+                                <text x="745" y="361" text-anchor="middle" class="node-detail">m. Mathai (Ousephuparampil)</text>
+                            </a>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-focal"></span>Current Page</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-male"></span>Male Member</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-female"></span>Female Member</span>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="Ittiavirah_Parampil.html" class="footer-link">&larr; 6th Generation (Parampil Ittiavirah)</a>
+                    <a href="ValiyaKallarakalIttiavirah.html" class="footer-link">Return to Heritage Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
