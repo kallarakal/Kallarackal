@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollamkulam K.V. Abraham (Ittirachen) (b. 1903) — Seventh Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-title {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
+            padding: 46px 56px 54px;
+            position: relative;
+        }
+
+        .manuscript-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #8c6220;
+            margin: 0 0 8px;
+        }
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
+        }
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .doc-subtitle-ml {
+            margin: 4px 0 0;
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #754e14;
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History & Tree Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3,
+        .tree-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .sub-banner {
+            text-align: center;
+            margin: -10px 0 20px;
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Family Tree Section */
+        .tree-caption {
+            text-align: center;
+            margin: -8px 0 18px;
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tree-frame {
+            background: #f9f3e6;
+            border: 2px solid rgba(175, 129, 51, 0.55);
+            border-radius: 6px;
+            padding: 14px 10px 10px;
+            box-shadow: inset 0 0 24px rgba(175, 129, 51, 0.08);
+            overflow-x: auto;
+        }
+
+        .family-tree-svg {
+            display: block;
+            width: 100%;
+            min-width: 780px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .family-tree-svg .tree-line {
+            stroke: #af8133;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .family-tree-svg rect {
+            rx: 8;
+            ry: 8;
+            stroke-width: 2.3;
+        }
+
+        .family-tree-svg .node-male {
+            fill: #eef5fa;
+            stroke: #5d88a4;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-female {
+            fill: #faf0f2;
+            stroke: #bc7585;
+            filter: drop-shadow(0 3px 5px rgba(60, 40, 18, 0.14));
+        }
+
+        .family-tree-svg .node-focal {
+            fill: #fdf5e1;
+            stroke: #af8133;
+            stroke-width: 2.8;
+            filter: drop-shadow(0 4px 8px rgba(60, 40, 18, 0.18));
+        }
+
+        .family-tree-svg text {
+            user-select: none;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 13.4px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .parent-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .family-tree-svg .focal-title {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 14.2px;
+            font-weight: 700;
+            fill: #2c1a0c;
+        }
+
+        .family-tree-svg .node-sub {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10.6px;
+            font-weight: 600;
+            fill: #5a4029;
+        }
+
+        .family-tree-svg .node-detail {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 10px;
+            font-style: italic;
+            fill: #6e5239;
+        }
+
+        .family-tree-svg a.node-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .family-tree-svg a.node-link rect {
+            transition: filter 0.2s ease, stroke-width 0.2s ease;
+        }
+
+        .family-tree-svg a.node-link:hover rect {
+            filter: brightness(0.95) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            stroke-width: 3.1;
+        }
+
+        .family-tree-svg a.node-link:hover .node-title,
+        .family-tree-svg a.node-link:hover .parent-title {
+            text-decoration: underline;
+            fill: #000000;
+        }
+
+        .tree-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .swatch-male {
+            background: #eef5fa;
+            border: 1.8px solid #5d88a4;
+        }
+
+        .swatch-female {
+            background: #faf0f2;
+            border: 1.8px solid #bc7585;
+        }
+
+        .swatch-focal {
+            background: #fdf5e1;
+            border: 1.8px solid #af8133;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
+            .tree-frame {
+                border-color: #999999 !important;
+                background: #ffffff !important;
+            }
+            .family-tree-svg {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KallarackalHeritageTree.html" class="nav-btn" title="Back to Kallarackal Heritage Family Tree">
+                &larr; Heritage Family
+            </a>
+            <a href="KollamkulamMathai_KunjuVarkey.html" class="nav-btn" title="Read Sixth Generation History">
+                6th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Kollamkulam K.V. Abraham (Ittirachen)</h1>
+            <p>Sixth Son of Kollamkulam Mathai KunjuVarkey &bull; Seventh Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <a href="#family-tree" class="nav-btn" title="Jump to Family Tree">Family Tree</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Kollamkulam Family &bull; Seventh Generation</p>
+                <h2>Kollamkulam K.V. Abraham (Ittirachen)</h2>
+                <p class="doc-subtitle">Sixth Son (Ninth Child) of Kollamkulam Mathai KunjuVarkey &bull; Kuthiravankavu &amp; Kannankudi</p>
+                <p class="doc-subtitle-ml" lang="ml">കൊല്ലങ്കുളം കെ.വി. എബ്രാഹം</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Born</strong> &mdash; Kanni 11, 1903</span>
+                    <span><strong>Education</strong> &mdash; B.A. (Loyola College, Madras)</span>
+                    <span><strong>Married</strong> &mdash; 1927, Kathrikkutty (d/o Chev. Kunjavira Tharakan, Ayyanattu Parayil, Thycattussery)</span>
+                    <span><strong>Notable Legacy</strong> &mdash; Donated Land &amp; Chapel of Mary Queens Hospital, Kanjirapally</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>കൊല്ലങ്കുളം കെ.വി. എബ്രാഹം</h3>
+                </div>
+                <p class="sub-banner">കല്ലറയ്ക്കൽ കൊല്ലങ്കുളത്തു കുടുംബം &bull; 7-ാം തലമുറ</p>
+
+                <div class="prose">
+                    <p>മുൻ വിവരിച്ച കുഞ്ഞുവർക്കി മുതൽ പേരുടേയും, അടുത്തു വിവരിച്ച ചാക്കോയുടേയും ഇളയ സഹോദരനായ എബ്രാഹം 1903 കന്നി 11-ാം തീയതി പിറന്നു. വിദ്യാഭ്യാസാരംഭത്തിൽ സ്വപിതാവ് മരിച്ചു പോകുകയാൽ സഹോദരന്മാരുടെ നേതൃത്വത്തിൽ വിദ്യാഭ്യാസം തുടർന്നു. തൃശ്യർ സെൻറ് തോമസ്സ് കോളേജിലും മദ്രാസു് ലയോള കോളേജിലും പഠിച്ചു് ലയോളാ കോളേജിൽ നിന്നും B.A. പാസ്സായി. തുടർന്നു് വക്കീൽ ബിരുദത്തിനു് മദ്രാസു് ലോ കോളേജിൽ പഠിച്ചെങ്കിലും ഒരു വർഷത്തിനകം, കൃഷി കാര്യങ്ങൾ അന്വേഷിക്കുന്നതിനായി കാഞ്ഞിരപ്പള്ളിയിലേക്കു തിരിച്ചു പോരേണ്ടതായി വന്നു. 1927 - ൽ ചേർത്തല താലൂക്കിൽ തെക്കാട്ടശേരിയിലായ അയ്യനാട്ടു പാറായിൽ ഷെവലിയർ കുഞ്ഞവിരാ തരകൻ അവർകളുടെ മൂത്ത പുത്രി കത്രിക്കുട്ടിയെ വിവാഹം കഴിച്ചു.</p>
+
+                    <p>വിവാഹാനന്തരം കുതിരവൻകാവു് ചേരിക്കലിൽ ഒരു വീടു് പണിതു ഭാരൃയോടുകൂടി കൊല്ലങ്കുളത്തു് തറവാട്ടിൽ നിന്നു മാറി താമസിക്കുകയും കണ്ണൻകുടി, പെരുമ്പള്ളി, തെക്കുന്തല എന്നീ ചേരിക്കലുകൾ ദേഹണ്ഡിക്കുകയും ഉണ്ടായി. ഇതിനിടെ ഉദ്ദേശം 12 വർഷത്തോളം, കുടുംബവകയായിരുന്ന അഞ്ചിലവു് റബ്ബർ തോട്ടത്തിൻറെ ഭരണ ചുമതലയും കാര്യക്ഷമമായി നിർവ്വഹിക്കുകയുണ്ടായി.</p>
+
+                    <p>കുതിരവൻകാവ് ചേരിക്കലിൽ താമസം തുടർന്ന അദ്ദേഹത്തിനു് വക്കച്ചൻ, അവിരാച്ചൻ, അച്ചാമ്മ, മറിയമ്മ, ചാക്കോച്ചൻ എന്നീ അഞ്ചു സന്താനങ്ങൾ ഉണ്ടാകുകയും, 1944-ാമാണ്ടു് കണ്ണൻകുടി ചേരിക്കലിൽ ഒരു കെട്ടിടം പണിയിച്ച് ഭാരൃപുത്രാദികളോടുകൂടി അങ്ങോട്ടു മാറിത്താമസിക്കുകയും ചെയ്തു. കാഞ്ഞിരപ്പള്ളിയിലെ മേരീ ക്വീൻസ് ഹോസ്പിററലിൻറെ സ്ഥലവും ആശുപത്രിയോടു് അനുബന്ധിച്ചുള്ള മനോഹരമായ ചാപ്പലും ഇദ്ദേഹം സംഭാവന ചെയ്തതാണു്.</p>
+
+                    <p>ആദ്യത്തെ സന്താനമായ വക്കച്ചൻ മദ്രാസ് ലയോളാ കോളേജിൽനിന്നും B.Sc. ബിരുദം നേടിയശേഷം എൻജിനിയറിംഗ് സംബന്ധമായ ഉപരിപഠനാർത്ഥം അമേരിക്കയിലേക്ക് പോകുകയും ചെയ്തു. അവിടെ നിന്നും എഞ്ചിനീയറിംഗിൽ M.A. ബിരുദം നേടിയ ശേഷം തിരിച്ചുവന്നു് മാരേട്ടു് പീലിപ്പോസ് ജഡ്ജിയുടെ മുത്തപുത്രനായ അലക്സാണ്ഡരുടേയും, ഇൻഡ്യാഗവന്റിൽ ഡൽഹിയിൽ സെക്രട്ടറിയായിരുന്ന റാവു ബഹുദൂർ സി.ജെ. പോളിൻറെ പുത്രി റോസ്സിൻറെയും മൂത്ത പുത്രി എലിസബത്തിനെ വിവാഹം കഴിച്ചു. കാതറൈൻ, ഏബ്രാഹം, അലക്സാണ്ഡർ, റോസി, എലിസ്സബത്ത്, ജോർജ്, മേരി എന്നിങ്ങനെ ഏഴു സന്താനങ്ങൾ വക്കച്ചനുണ്ടു്. കുടുംബസഹിതം എറണാകുളത്തു താമസിക്കുന്ന വക്കച്ചൻ, കൊച്ചിൻ ഓയിൽ റിഫൈനറിയിലെ ഒരു ഉദ്യോഗസ്ഥനാണു്.</p>
+
+                    <p>രണ്ടാമത്തെ സന്താനമായ അവിരാച്ചൻ കോളേജ് വിദ്യാഭ്യാസം പൂർത്തിയാക്കാതെ തൃശിനാപ്പള്ളിയിൽനിന്നും വിമാന നിയന്ത്രണം സംബന്ധമായ പഠനാർത്ഥം ബാംഗ്ലൂർകു് പോകുകയും അതിൽ ലൈസ്സൻസ് എടുക്കുകയും ചെയ്തു. ആലപ്പുഴ വടക്കേക്കളത്തിൽ ഷെവലിയർ പോത്തൻ ജോസഫ് അവർകളുടെ മൂത്തമകൻ അവിരാച്ചൻറെയും മാപ്പിളശേരിൽ കൈയ്യാത്ര വീട്ടിൽ അന്നമ്മയുടേയും മകളായ സിസ്സിലിക്കുട്ടിയെ വിവാഹം കഴിക്കുകയും, വിവാഹം കഴിഞ്ഞു് ആനക്കല്ലിൽ കുതിരൻകാവിൽ താമസിക്കുകയും ചെയ്യുന്നു. അച്ചാമ്മ, അന്നമ്മ, ഏബ്രാഹം, ജോസ് എന്നീ നാലു് സന്താനങ്ങളുള്ള അവിരാച്ചൻ കാഞ്ഞിരപ്പള്ളിയിലുള്ള സ്വദേഹണ്ഡങ്ങളും കൃഷിക്കാര്യവും നോക്കുകയും, ചങ്ങനാശേരിയിൽ സ്വന്തമായി സ്ഥാപിച്ചിട്ടുള്ള സെസ്സിൽസൺ റബ്ബർ വ്യവസായ സ്ഥാപനത്തിൻറെ ഭരണം നിർവഹിക്കുകയും ചെയ്യുന്നു.</p>
+
+                    <p>മൂന്നാമത്തെ സന്താനമായ അച്ചാമ്മ മാംഗ്ളൂരിലുള്ള സെയിന്റ് ആഗ്നസ് കോളേജിൽ നിന്നും B.A. പാസ്സായശേഷം കന്യാസ്ത്രീ ജീവിതം സ്വീകരിക്കുകയും അതിൻറെ പ്രാരംഭ പരിശീലനത്തിനും മറ്റുമായി യൂറോപ്പിലേക്ക് പോകുകയും അവിടെ നിന്നും 1956 - ൽ ഇൻഡ്യയിലേക്കു് തിരിച്ചു വരുകയും ചെയ്തു. കന്യാസ്ത്രീയായ അച്ചാമ്മ Rev. Sr. Gilda Abraham എന്ന പേരിലാണു് അറിയപ്പെടുന്നതു്. ഇൻഡ്യയിൽ തിരിച്ചെത്തിയശേഷം Sr. Gilda മദ്രാസു് സ്റ്റെല്ലാ മേരീസു് കോളേജിൽ ചേർന്നു് M.A. ബിരുദം നേടിയശേഷം പാളയംകോട്ടുള്ള സെയിന്റ് ഇഗ്നേഷ്യസ് കോൺവെൻറ് ഹൈസ്കൂളിൽ 10 വർഷക്കാലം ഹെഡ്മിസ്ട്രസ്സായി പ്രശസ്ത സേവനം നിർവ്വഹിക്കുകയുമുണ്ടായി. ഇപ്പോൾ Sr. Gilda മിഷനറി പ്രവർത്തനങ്ങൾക്കായി ഉത്തരേന്ത്യയിൽ വാരണാസിൽ താമസിക്കുന്നു.</p>
+
+                    <p>നാലാമത്തെ സന്താനമായ മറിയാമ്മ ബാംഗളൂരിലുള്ള മൗണ്ട് കാർമൽ കോളജിൽ നിന്നും B.Sc. ബിരുദം സമ്പാദിച്ചശേഷം ചിറക്കടവു് മൂലേപ്ലാക്കൽ കുടുംബത്തിൽ മേജർ M.J. കുര്യാക്കോസ്സിൻറെ മൂത്ത പുത്രനും കേരളാ പോലീസ്സിൽ ഡെപൃൂട്ടി ഇൻസ്പെക്ടർ ജനറലുമായ (D.I.G.) Sri. M.K. Joseph L.P.S., വിവാഹം കഴിച്ചു് തിരുവനന്തപുരത്തു് താമസിക്കുന്നു.</p>
+
+                    <p>അഞ്ചാമത്തെ സന്താനമായ ചാക്കോച്ചൻ മദ്രാസ്, എർക്കാട് എന്നീ സ്ഥലങ്ങളിൽ വിദ്യാഭ്യാസം നടത്തിയശേഷം റേഡിയോ, ടെലവിഷൻ മുതലായവ സംബന്ധിച്ചുള്ള പഠനാർത്ഥം അമേരിക്കയിലേക്ക് പോകുകയും ചെയ്തു. 1973 - ൽ ഇൻഡ്യയിൽ തിരിച്ചെത്തിയ ചാക്കോച്ചൻ ചങ്ങനാശേരിയിൽ കരിങ്ങട കടുംബത്തിലായ ശ്രീ. മത്തായിച്ചൻ കരിങ്ങടയുടേയും ചങ്ങനാശേരിയിൽ കുറുപ്പൻപറമ്പിൽ റോസമ്മയുടേയും രണ്ടാമത്തെ മകളായ ത്രേസ്യാമ്മയെ വിവാഹം ചെയ്തു. കുടുംബത്തിൽ മാതാപിതാക്കളോടൊത്തു താമസിക്കുകയും ചെയ്യുന്നു.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Kollamkulam K.V. Abraham (Ittirachen) &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Abraham (K.V. Abraham / Ittirachen), the younger brother of the aforementioned KunjuVarkey and others as well as Chacko described just above, was born on Kanni 11, 1903. Because his father passed away at the beginning of his schooling, he continued his education under the guidance of his elder brothers. He studied at St. Thomas College, Thrissur, and Loyola College, Madras, earning his B.A. degree from Loyola College. Although he subsequently enrolled at Madras Law College for a law degree, within a year he had to return to Kanjirapally to look after agricultural affairs. In 1927, he married Kathrikkutty, eldest daughter of Chevalier Kunjavira Tharakan of Ayyanattu Parayil in Thycattussery, Cherthala Taluk.</p>
+
+                    <p>Following his marriage, he built a house at Kuthiravankavu Cherikkal, moved there with his wife from the ancestral Kollamkulam house, and cultivated the Kannankudi, Perumpally, and Thekkunthala clearings (<em>cherikkals</em>). Meanwhile, for about 12 years, he also ably managed the family-owned Anchilavu Rubber Estate.</p>
+
+                    <p>While continuing to reside at Kuthiravankavu Cherikkal, five children were born to him: Vakkachan, Avirachan, Achamma, Mariyamma, and Chackochan. In 1944, he constructed a residence at Kannankudi Cherikkal and moved there with his wife and children. The land for Mary Queens Hospital in Kanjirapally and the beautiful chapel attached to the hospital were donated by him.</p>
+
+                    <p>His eldest child, Vakkachan, after earning a B.Sc. degree from Loyola College, Madras, went to the United States for higher studies in engineering. After obtaining an M.A. (Master&rsquo;s) degree in Engineering there, he returned and married Elizabeth, eldest daughter of Alexander (eldest son of Judge Marettu Peelippos) and Rose (daughter of Rao Bahadur C.J. Paul, who had served as Secretary to the Government of India in Delhi). Vakkachan has seven children: Catherine, Abraham, Alexander, Rosy, Elizabeth, George, and Mary. Residing with his family in Ernakulam, Vakkachan serves as an officer at the Cochin Oil Refinery.</p>
+
+                    <p>His second child, Avirachan, without completing college, went from Tiruchirappalli to Bangalore to train in aviation (piloting aircraft) and obtained his flying license. He married Cicilikkutty, daughter of Avirachan (eldest son of Chevalier Pothen Joseph of Vadakkekkalathil, Alappuzha) and Annamma of Mappilassery Kaiyathra, and resides at Kuthiravankavu in Anakkallu. Avirachan, who has four children&mdash;Achamma, Annamma, Abraham, and Jose&mdash;looks after his own plantations and agricultural affairs in Kanjirapally and manages Cecilson Rubber Industries, an industrial enterprise he founded in Changanassery.</p>
+
+                    <p>His third child, Achamma, after graduating with a B.A. from St. Agnes College in Mangalore, embraced religious life as a nun, traveled to Europe for her initial formation and training, and returned to India in 1956. As a religious sister, Achamma is known as Rev. Sr. Gilda Abraham. After returning to India, Sr. Gilda joined Stella Maris College, Madras, earned her M.A. degree, and rendered distinguished service for 10 years as Headmistress of St. Ignatius Convent High School in Palayamkottai. Sr. Gilda resides in Varanasi in North India engaged in missionary work.</p>
+
+                    <p>His fourth child, Mariyamma, after earning her B.Sc. degree from Mount Carmel College in Bangalore, married Sri. M.K. Joseph, I.P.S., Deputy Inspector General (D.I.G.) of the Kerala Police and eldest son of Major M.J. Kuryackose of the Mooleplackal family in Chirakkadavu, and resides in Thiruvananthapuram.</p>
+
+                    <p>His fifth child, Chackochan, after studying in Madras and Yercaud, went to the United States for studies in radio and television. Returning to India in 1973, Chackochan married Thresyamma, the second daughter of Sri. Mathaichan Karingada of the Karingada family in Changanassery and Rosamma of Kuruppanparampil in Changanassery, and resides at the family home with his parents.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- Family Tree of Kollamkulam K.V. Abraham (Ittirachen) -->
+            <section id="family-tree" class="history-section tree-section" lang="en">
+                <div class="section-heading">
+                    <h3>Family Tree of Kollamkulam K.V. Abraham (Ittirachen)</h3>
+                </div>
+                <p class="tree-caption">Father above &bull; Kollamkulam K.V. Abraham (Ittirachen) in the center &bull; Five children below (click any linked box to open its page)</p>
+
+                <div class="tree-frame">
+                    <svg class="family-tree-svg" viewBox="0 0 942 416" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Family Tree of Kollamkulam K.V. Abraham (Ittirachen), son of Kollamkulam Mathai KunjuVarkey">
+                        <!-- Subtle Travancore Watermark -->
+                        <g opacity="0.12" pointer-events="none">
+                            <path d="M 60 115 Q 471 30 882 115" stroke="#af8133" stroke-width="2.2" fill="none" />
+                            <path d="M 60 124 Q 471 39 882 124" stroke="#af8133" stroke-width="1.2" stroke-dasharray="5,4" fill="none" />
+                            <g transform="translate(471, 398)">
+                                <path d="M -220 0 L 220 0" stroke="#b8860b" stroke-width="1.6" />
+                                <path d="M -140 6 L 140 6" stroke="#b8860b" stroke-width="1" />
+                                <circle cx="0" cy="0" r="4" fill="#b8860b" />
+                                <circle cx="-100" cy="0" r="2.5" fill="#b8860b" />
+                                <circle cx="100" cy="0" r="2.5" fill="#b8860b" />
+                            </g>
+                        </g>
+
+                        <!-- Connecting Lines -->
+                        <!-- Father to K.V. Abraham -->
+                        <line x1="471" y1="86" x2="471" y2="132" class="tree-line" />
+                        <!-- K.V. Abraham down to children bar -->
+                        <line x1="471" y1="210" x2="471" y2="254" class="tree-line" />
+                        <!-- Horizontal distribution bar across all 5 children -->
+                        <line x1="107" y1="254" x2="835" y2="254" class="tree-line" />
+                        <!-- Vertical drops to each of the 5 children -->
+                        <line x1="107" y1="254" x2="107" y2="294" class="tree-line" />
+                        <line x1="289" y1="254" x2="289" y2="294" class="tree-line" />
+                        <line x1="471" y1="254" x2="471" y2="294" class="tree-line" />
+                        <line x1="653" y1="254" x2="653" y2="294" class="tree-line" />
+                        <line x1="835" y1="254" x2="835" y2="294" class="tree-line" />
+
+                        <!-- Top Node: Father (Kollamkulam Mathai KunjuVarkey) -->
+                        <g>
+                            <a class="node-link" href="KollamkulamMathai_KunjuVarkey.html" xlink:href="KollamkulamMathai_KunjuVarkey.html" title="Open Kollamkulam Mathai KunjuVarkey">
+                                <rect x="271" y="24" width="400" height="62" class="node-male" />
+                                <text x="471" y="51" text-anchor="middle" class="parent-title">Kollamkulam Mathai KunjuVarkey</text>
+                                <text x="471" y="70" text-anchor="middle" class="node-sub">1861 &ndash; 1910 &bull; 6th Generation (Father)</text>
+                            </a>
+                        </g>
+
+                        <!-- Middle Node: Kollamkulam K.V. Abraham / Ittirachen (Focal Person) -->
+                        <g>
+                            <rect x="171" y="132" width="600" height="78" class="node-focal" />
+                            <text x="471" y="158" text-anchor="middle" class="focal-title">Kollamkulam K.V. Abraham (Ittirachen)</text>
+                            <text x="471" y="177" text-anchor="middle" class="node-sub">b. 1903 &bull; 7th Generation (6th Son / 9th Child)</text>
+                            <text x="471" y="196" text-anchor="middle" class="node-detail">m. Kathrikkutty (d/o Chev. Kunjavira Tharakan, Thycattussery)</text>
+                        </g>
+
+                        <!-- Bottom Nodes: 5 Children of K.V. Abraham (Linked to Under Construction pages) -->
+                        <!-- 1. Vakkachan -->
+                        <g>
+                            <a class="node-link" href="KVAbraham_Vakkachan.html" xlink:href="KVAbraham_Vakkachan.html" title="Open Vakkachan — Under Construction">
+                                <rect x="26" y="294" width="162" height="84" class="node-male" />
+                                <text x="107" y="322" text-anchor="middle" class="node-title">Vakkachan</text>
+                                <text x="107" y="341" text-anchor="middle" class="node-sub">1st Child (1st Son)</text>
+                                <text x="107" y="358" text-anchor="middle" class="node-detail">m. Elizabeth</text>
+                            </a>
+                        </g>
+
+                        <!-- 2. Avirachan -->
+                        <g>
+                            <a class="node-link" href="KVAbraham_Avirachan.html" xlink:href="KVAbraham_Avirachan.html" title="Open Avirachan — Under Construction">
+                                <rect x="208" y="294" width="162" height="84" class="node-male" />
+                                <text x="289" y="322" text-anchor="middle" class="node-title">Avirachan</text>
+                                <text x="289" y="341" text-anchor="middle" class="node-sub">2nd Child (2nd Son)</text>
+                                <text x="289" y="358" text-anchor="middle" class="node-detail">m. Cicilikkutty</text>
+                            </a>
+                        </g>
+
+                        <!-- 3. Achamma (Rev. Sr. Gilda Abraham) -->
+                        <g>
+                            <a class="node-link" href="KVAbraham_Achamma.html" xlink:href="KVAbraham_Achamma.html" title="Open Achamma (Rev. Sr. Gilda Abraham) — Under Construction">
+                                <rect x="390" y="294" width="162" height="84" class="node-female" />
+                                <text x="471" y="322" text-anchor="middle" class="node-title">Achamma</text>
+                                <text x="471" y="341" text-anchor="middle" class="node-sub">Rev. Sr. Gilda Abraham</text>
+                                <text x="471" y="358" text-anchor="middle" class="node-detail">3rd Child (M.A.)</text>
+                            </a>
+                        </g>
+
+                        <!-- 4. Mariyamma -->
+                        <g>
+                            <a class="node-link" href="KVAbraham_Mariyamma.html" xlink:href="KVAbraham_Mariyamma.html" title="Open Mariyamma — Under Construction">
+                                <rect x="572" y="294" width="162" height="84" class="node-female" />
+                                <text x="653" y="322" text-anchor="middle" class="node-title">Mariyamma</text>
+                                <text x="653" y="341" text-anchor="middle" class="node-sub">4th Child (B.Sc.)</text>
+                                <text x="653" y="358" text-anchor="middle" class="node-detail">m. M.K. Joseph, I.P.S.</text>
+                            </a>
+                        </g>
+
+                        <!-- 5. Chackochan -->
+                        <g>
+                            <a class="node-link" href="KVAbraham_Chackochan.html" xlink:href="KVAbraham_Chackochan.html" title="Open Chackochan — Under Construction">
+                                <rect x="754" y="294" width="162" height="84" class="node-male" />
+                                <text x="835" y="322" text-anchor="middle" class="node-title">Chackochan</text>
+                                <text x="835" y="341" text-anchor="middle" class="node-sub">5th Child (3rd Son)</text>
+                                <text x="835" y="358" text-anchor="middle" class="node-detail">m. Thresyamma</text>
+                            </a>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-focal"></span>Current Page</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-male"></span>Male Member</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-female"></span>Female Member</span>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="KollamkulamMathai_KunjuVarkey.html" class="footer-link">&larr; 6th Generation (Kollamkulam Mathai KunjuVarkey)</a>
+                    <a href="KallarackalHeritageTree.html" class="footer-link">Return to Heritage Family Tree</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
+</body>
+</html>
