@@ -1,38 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fr. Chacko (Chackochan) (Son of Mathai Kollamkulam) — Under Construction</title>
+    <title>Monsignor Jacob Kallarackal (1863–1956) — Sixth Generation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; }
+        :root {
+            --bg-dark: #1f1610;
+            --bg-radial: radial-gradient(ellipse at 50% 15%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
+            --gold-accent: #af8133;
+            --gold-light: #edd18c;
+            --gold-muted: #c9b183;
+            --gold-border: #b38938;
+            --parchment-bg: #fbf7ee;
+            --parchment-tint: #f4ecdc;
+            --ink-dark: #2c1a0c;
+            --ink-soft: #4e3724;
+            --ink-muted: #6e5239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
+            padding: 0 0 60px;
             min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--bg-radial);
+            color: #f7eedc;
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+        }
+
+        /* Sticky Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            min-height: 54px;
+            background: rgba(31, 22, 16, 0.94);
+            border-bottom: 1px solid rgba(175, 129, 51, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-left {
+            grid-column: 1;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: #1f1610;
-            background-image: radial-gradient(ellipse at 50% 20%, #2e2017 0%, #1a120d 75%, #0d0805 100%);
-            font-family: 'Lora', Georgia, serif;
-            color: #2c1a0c;
+            gap: 8px;
+            flex-wrap: wrap;
         }
-        .card {
-            max-width: 520px;
-            width: 100%;
+
+        .nav-title {
+            grid-column: 2;
             text-align: center;
-            background: #fbf7ee;
-            border: 4px solid #b38938;
+        }
+
+        .nav-title h1 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.45px;
+            line-height: 1.25;
+        }
+
+        .nav-title p {
+            margin: 2px 0 0;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11.5px;
+            font-style: italic;
+            color: var(--gold-muted);
+            line-height: 1.2;
+        }
+
+        .nav-controls {
+            grid-column: 3;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: #2a1b12;
+            border: 1px solid var(--gold-accent);
+            color: #f0dbaf;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #422d1f;
+            color: #ffffff;
+            border-color: #d8a84e;
+            box-shadow: 0 2px 8px rgba(175, 129, 51, 0.3);
+        }
+
+        .nav-btn.ml-label {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 11.5px;
+        }
+
+        .v-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(175, 129, 51, 0.4);
+            margin: 0 2px;
+        }
+
+        /* Main Manuscript Container */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .manuscript-card {
+            background: var(--parchment-bg);
+            color: var(--ink-dark);
+            border: 4px solid var(--gold-border);
             border-radius: 8px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 3px #3e2815;
-            padding: 44px 36px;
+            padding: 46px 56px 54px;
             position: relative;
         }
-        .card::before {
+
+        .manuscript-card::before {
             content: "";
             position: absolute;
             inset: 10px;
@@ -40,44 +164,396 @@
             border-radius: 4px;
             pointer-events: none;
         }
-        .name {
-            margin: 0 0 10px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 14px;
-            letter-spacing: 1.5px;
+
+        /* Document Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(175, 129, 51, 0.45);
+        }
+
+        .doc-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
             text-transform: uppercase;
             color: #8c6220;
+            margin: 0 0 8px;
         }
-        h1 {
-            margin: 0 0 24px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 28px;
-            color: #2c1a0c;
+
+        .doc-header h2 {
+            margin: 0;
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.3;
         }
-        .back-link {
-            display: inline-block;
-            padding: 8px 18px;
+
+        .doc-subtitle {
+            margin: 8px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15.5px;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .doc-subtitle-ml {
+            margin: 4px 0 0;
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #754e14;
+        }
+
+        .timeline-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: var(--parchment-tint);
+            border: 1px solid rgba(175, 129, 51, 0.35);
             border-radius: 6px;
-            background: #2a1b12;
-            border: 1px solid #af8133;
-            color: #f0dbaf;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline-strip span strong {
+            color: #7a5216;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+        }
+
+        /* History Sections */
+        .history-section {
+            scroll-margin-top: 76px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(175, 129, 51, 0.7), transparent);
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #754e14;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .section-heading h3 {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .english-section .section-heading h3 {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .sub-banner {
+            text-align: center;
+            margin: -10px 0 20px;
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .sub-heading {
+            margin: 26px 0 14px;
+            text-align: center;
+            color: #754e14;
+            letter-spacing: 0.4px;
+        }
+
+        .malayalam-section .sub-heading {
+            font-family: 'Noto Serif Malayalam', serif;
+            font-size: 17.5px;
+            font-weight: 700;
+        }
+
+        .english-section .sub-heading {
+            font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+            font-size: 16.5px;
+            font-weight: 700;
+        }
+
+        .prose {
+            font-size: var(--prose-size, 16.5px);
+            color: var(--ink-dark);
+        }
+
+        .malayalam-section .prose {
+            font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Malayalam Sangam MN', Georgia, serif;
+            line-height: 2.05;
+            text-align: justify;
+        }
+
+        .english-section .prose {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .prose p {
+            margin: 0 0 1.2em;
+            text-indent: 1.8em;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 44px 0 38px;
+            color: var(--gold-accent);
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b38938, transparent);
+        }
+
+        .ornament-divider span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(175, 129, 51, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #754e14;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(117, 78, 20, 0.4);
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
-        .back-link:hover {
-            background: #422d1f;
-            color: #ffffff;
-            border-color: #d8a84e;
+
+        .footer-link:hover {
+            color: #2c1a0c;
+            border-color: #2c1a0c;
+        }
+
+        @media (max-width: 820px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .nav-left,
+            .nav-title,
+            .nav-controls {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .manuscript-card {
+                padding: 30px 24px 36px;
+            }
+            .doc-header h2 {
+                font-size: 21px;
+            }
+            .prose {
+                text-align: left !important;
+            }
+        }
+
+        @media print {
+            .top-nav,
+            .doc-footer .footer-links {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .manuscript-card {
+                background: #ffffff !important;
+                border: 1px solid #999999 !important;
+                box-shadow: none !important;
+                padding: 24px 32px !important;
+            }
+            .manuscript-card::before {
+                display: none !important;
+            }
         }
     </style>
 </head>
 <body>
-    <main class="card">
-        <p class="name">Fr. Chacko (Chackochan) (2nd Son of Mathai Kollamkulam &amp; Mariya)</p>
-        <h1>Under Construction</h1>
-        <a href="Kollamkulam_Kunjuvarkey_Mathai.html" class="back-link">&larr; Back to Mathai Kollamkulam</a>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="KallarackalHeritageTree.html" class="nav-btn" title="Back to Kallarackal Heritage Family Tree">
+                &larr; Heritage Family
+            </a>
+            <a href="Kollamkulam_Kunjuvarkey_Mathai.html" class="nav-btn" title="Read Fifth Generation History">
+                5th Generation
+            </a>
+        </div>
+
+        <div class="nav-title">
+            <h1>Monsignor Jacob Kallarackal</h1>
+            <p>Second Son of Kollamkulam KunjuVarkey Mathai &bull; Sixth Generation</p>
+        </div>
+
+        <div class="nav-controls">
+            <a href="#malayalam-history" class="nav-btn ml-label" title="Jump to Malayalam History">മലയാളം</a>
+            <a href="#english-translation" class="nav-btn" title="Jump to English Translation">English</a>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A&minus;</button>
+            <button type="button" class="nav-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+            <div class="v-sep"></div>
+            <button type="button" class="nav-btn" onclick="window.print()" title="Print or Save as PDF">&#128424; Print</button>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <article class="manuscript-card">
+
+            <header class="doc-header">
+                <p class="doc-eyebrow">Kallarackal Heritage Chronicle &bull; Kollamkulam Family &bull; Sixth Generation</p>
+                <h2>Monsignor Jacob Kallarackal</h2>
+                <p class="doc-subtitle">Chackochan (Jacob) &bull; Second Son of Kollamkulam KunjuVarkey Mathai &bull; Vicar General &amp; Diocesan Administrator of Changanassery</p>
+                <p class="doc-subtitle-ml" lang="ml">മോൺസിഞ്ഞോർ ജേക്കബ് കല്ലറക്കൽ</p>
+
+                <div class="timeline-strip">
+                    <span><strong>Born</strong> &mdash; June 23, 1863</span>
+                    <span><strong>Honors</strong> &mdash; Vicar General (1919), Domestic Prelate (1921), Pro Ecclesia et Pontifice (1939)</span>
+                    <span><strong>Service</strong> &mdash; Administrator of Changanassery Diocese (1925 &amp; 1935)</span>
+                    <span><strong>Passed Away</strong> &mdash; March 4, 1956 (Age 93, Buried inside Kanjirapally Church)</span>
+                </div>
+            </header>
+
+            <!-- Malayalam Original Description -->
+            <section id="malayalam-history" class="history-section malayalam-section" lang="ml">
+                <div class="section-heading">
+                    <h3>മോൺസിഞ്ഞോർ ജേക്കബ് കല്ലറക്കൽ</h3>
+                </div>
+                <p class="sub-banner">കല്ലറയ്ക്കൽ കൊല്ലങ്കുളത്തു കുടുംബം &bull; 6-ാം തലമുറ</p>
+
+                <div class="prose">
+                    <p>മേൽ പ്രസ്താവിച്ച കൊല്ലങ്കുളത്തു വീട്ടിൽ പാർത്ത അഞ്ചാം തലമുറക്കാരനായ മത്തായിയുടെ രണ്ടാമത്തെ പുത്രനും ആറാം തലമുറക്കാരനുമായ ചാക്കോച്ചൻ (ജേക്കബ്) തൻറെ ചെറുപ്പത്തിൽതന്നെ മാതാവു മരിച്ചുപോയതിനാൽ, പിതാവിൻറെയും വല്യമ്മ മുതലായവരുടെയും ലാളനയിൽ വളർന്നു. ഇദ്ദേഹം കല്ലറക്കൽ കുടുംബത്തിൽ ജീവിച്ചിരുന്ന ആറാം തലമുറക്കാരിൽ പ്രായത്തിലും, വൈദിക സ്ഥാനമാനങ്ങളിലും, ശ്രേഷ്ഠത പ്രാപിച്ചിരുന്നു. അതുകൊണ്ടു് ഭാവിതലമുറകൾക്കു് ഇദ്ദേഹത്തെ സംബന്ധിച്ചുള്ള വിവരങ്ങൾ അറിയുന്നത് കൂടുതൽ ഉപയോഗപ്രദമായിത്തീരാവുന്നതാണു്. ഈ വൈദികശ്രേഷ്ഠനെ സംബന്ധിച്ച വിവരങ്ങൾ താഴെ ചേർത്തുകൊള്ളുന്നു.</p>
+
+                    <p>ഈ ചരിത്ര പുരുഷൻ 1863 ജൂൺ 23-ാം തീയതി ഭൂജാതനായി. ബാല്യത്തിൽ സ്വദേശത്തുള്ള വിദ്യാലയങ്ങളിലെ അഭ്യസനംകൊണ്ടു് മാതൃഭാഷയും തമിഴും നന്നായി പഠിച്ചു. തൻറെ 14-ാമത്തെ വയസ്സിൽ വൈദികനായിത്തീരുന്നതിനുള്ള ആഗ്രഹം പ്രകടിപ്പിച്ചു. 1877 മെയ്മാസത്തിൽ തദ്ദഗ്രാഹനിവൃത്തിക്കായി വരാപ്പുഴ പുത്തൻപള്ളി സെമിനാരിയിൽ ചേർന്നു. ലത്തീൻ, സുറിയാനി എന്നീ ഭാഷകൾക്കു പുറമേ ഇംഗ്ലീഷ്, ഇറ്റാലിയൻ എന്നിവകൂടി അഭ്യസിക്കുകയും, തത്വശാസ്ത്രം, ദൈവശാസ്ത്രം എന്നിവയിൽ പ്രശസ്തമായ വിജയം കൈവരിക്കയും ചെയ്തു. ആറു പട്ടം മാത്രം ഉള്ളപ്പോൾതന്നെ ഇദ്ദേഹത്തെ ലെവീഞ്ഞു മെത്രാനച്ചൻ തിരുമനസുകൊണ്ടു്, വാഴക്കുളം സെമിനാരിയിലെ ലത്തീൻ പ്രൊഫസറായി നിയമിച്ചു. ഇതിൽനിന്നു്, പ്രസ്തുത ഭാഷയിൽ ഇദ്ദേഹത്തിനുണ്ടായിരുന്ന പ്രാവീണ്യം സ്പഷ്ടമാണല്ലോ. 1893 മാർച്ച് 16-നു മാന്നാനം ആശ്രമ ദേവാലയത്തിൽ വച്ചു് ലവീഞ്ഞു മെത്രാനച്ചനിൽനിന്നു ഗുരുപ്പട്ടം സ്വീകരിക്കയും, ഏപ്രിൽ 23-ാം തീയതി ചെത്തിപ്പുഴ ആശ്രമ കപ്പേളയിൽ വച്ചു് മെത്രാനച്ചൻ തിരുമനസ്സിലെ മഹനീയ സാന്നിദ്ധ്യത്തിൽ നവപൂജ അർപ്പിക്കുകയും ചെയ്തു.</p>
+
+                    <p>അനന്തരം ഇദ്ദേഹത്തെ കുമ്പളത്തു പള്ളിവികാരിയായി നിയമിച്ചു. നാലര സംവത്സരത്തോളം പ്രസ്തുത ഇടവകഭരണം വിജയപൂർവം നിർവഹിച്ച് മേലധികാരികളുടെയും, ഇടവക ജനങ്ങളുടെ മുകതകണ്ഠമായ പ്രശംസക്കു പാത്രീഭവിക്കയും ചെയ്തു. പിന്നീടു് 1895-ൽ അതിവിസ്തൃതമായിരുന്ന പള്ളിപ്പുറം ഫൊറോനാപ്പള്ളിയുടെ വികാരിയായി നിയമിക്കപ്പെട്ടു. ഇടവകജനങ്ങളുടെ ആത്മീയാഭിവൃദ്ധിക്കുവേണ്ടി ദത്തശ്രദ്ധനായി ജോലിചെയ്ത് അവരുടെ കണ്ണിലുണ്ണിയായിത്തീർന്നു. ഈ കാലഘട്ടത്തിൽ പുതുതായി സ്ഥാപിക്കപ്പെട്ട എറണാകുളം മിസ്സത്തിൻറ പ്രഥമ വികാരി അപ്പസ്തോലിക്കായി നിയമിക്കപ്പെട്ട മാർ ളൂയീസ് പഴേപറമ്പിൽ തിരുമനസ്സിലെ സ്വീകരണം, വിപരീത സാഹചരൃങ്ങളെ ജയിച്ചു് വിജയപ്രദമായി നിർവ്വഹിച്ചു. പള്ളിപ്പുറത്തുനിന്നും ഞാറയ്ക്കൽ പള്ളിയിലേക്കു സ്ഥലം മാറ്റുകയും നാലരക്കൊല്ലത്തോളം അവിടെയും അനന്തരം എട്ടു വർഷത്തോളം കുടവച്ചൂർ പള്ളിയിലും സുത്യർഹമായ സേവനം നടത്തി, ഇടവകജനങ്ങളുടെയും, ഇതര മതാനുയായികളുടെയും സ്നേഹബഹുമാനാഭികൾക്കു പാത്രീഭൂതനായി.</p>
+
+                    <h4 class="sub-heading">ചങ്ങനാശേരി മിസ്സത്തിലേക്കു്</h4>
+
+                    <p>1911-ൽ ചങ്ങനാശേരി മിസ്സത്തിൻറെ ആദ്യ മെത്രാനായി വാഴിക്കപ്പെട്ട പുണ്യചരിതനായ കരൃാളശേരിൽ മാർ തോമ്മാ മെത്രാനച്ചൻ തിരുമനസ്സുകൊണ്ടു് മിസ്സംഭരണനിർവ്വഹണത്തിൽ ആലോചനക്കാരനായി ഇദ്ദേഹത്തെ നിയമിച്ചു. 1912-ൽ തിരുമനസിലെ സെക്രട്ടറിയായും ധനസംബന്ധമായ മേലന്വേഷകനായും നിയമിച്ചു. ചുമതലയേറിയ ഈ ഉദ്യോഗങ്ങളിൽ പ്രദർശിപ്പിച്ച സാമർത്ഥ്യവും നിപുണതയും കണ്ടു സംതൃപ്തനായി, കത്തീഡ്രൽ പള്ളിയുടെ വികാരി, പാറേൽ അമലോത്ഭവ ജൂബിലി സ്മാരക കപ്പേള പ്രസിഡൻറ് എന്നീ അധികാരാവകാശങ്ങളോടുകൂടി 1919 - ൽ ഇദ്ദേഹത്തെ &ldquo;വികാരി ജനറൽ&rdquo; സ്ഥാനത്തേക്കുയർത്തി. പരിശുദ്ധ പിതാവ് 15-ാം ബനഡിക്തോസ് മാർപ്പാപ്പാ തിരുമനസ്സുകൊണ്ടു് 1921-ൽ ഇദ്ദേഹത്തിൻറെ മഹത് സേവനങ്ങളെ പരിഗണിച്ചു് &ldquo;ഡൊമസ്റ്റിക് പ്രിലേറ്റ്&rdquo; എന്ന മഹനീയ സ്ഥാനം കല്പിച്ചു നൽകുകയുണ്ടായി. പ്രസ്തുത സ്ഥാനവസ്ത്രധാരണം സംബന്ധിച്ചുള്ള ചടങ്ങുകളിൽ ചങ്ങനാശേരി, കോട്ടയം എന്നീ മിസ്സങ്ങളിലെ വൈദീക മേലദ്ധ്യക്ഷന്മാരും, ഒട്ടുവളരെ വൈദികരും, സമുദായത്തിലെ പ്രബലന്മാരായ പല മഹത്തുക്കളും, ചില ഉയർന്ന ഗവ: ഉദ്യോഗസ്ഥന്മാരും സംബന്ധിക്കുകയുണ്ടായി. ഇതിനുശേഷം 1924 - ൽ കുയ്യാളശേരിൽ മാർ തോമ്മാ മെത്രാനച്ചൻ തിരുമനസ്സിലെ തിരുപ്പട്ട രജതജൂബിലി ഇൻഡ്യയിൽ മറെറങ്ങും ഉണ്ടായിട്ടില്ലാത്തവിധം അത്യാഡംബരപൂർവം കൊണ്ടാടിയതും, പ്രസ്തുത ജൂബിലി സ്മാരകമായി വേദപ്രചരണാർത്ഥം വിനിയോഗിക്കുന്നതിനു് 24,000 - ൽ പരം രൂപാ ഒരു മൂലധനമായി സ്ഥാപിക്കാനിടയായതും, മോൺസിഞ്ഞോറുടെ പരിശ്രമഫലമാണെന്നുള്ളതു് ഒരു പരമാർത്ഥം മാത്രമാണ്. ഇദ്ദേഹം സെൻറ് ബർക്കുമാൻസ് കോളേജ്, സെൻറ് ബർക്കുമാൻസ് ഹൈസ്കൂൾ, സെൻറ് ജോസഫ്സ് ഗേൾസ് ഹൈസ്കൂൾ, ട്രേയിനിംഗ് സ്കൂൾ മുതലായ വിദ്യാലയങ്ങളുടെ മാനേജ്മെൻറ് വളരെക്കാലം സ്തുത്യർഹമായവിധം നിർവ്വഹിച്ചു വന്നിരുന്നുവെന്നതും വിസ്മരിക്കാവതല്ല.</p>
+
+                    <p>1925 മാർച്ച് 8-ാം തീയതി കുരൃാളശേരി മെത്രാനച്ചൻ തിരുമനസ്സുകൊണ്ടു് നിത്യനഗരമായ റോമിലേക്കു പുറപ്പെട്ടപ്പോൾ ജേക്കബ് അച്ചനെ അഡ്മിനിസ്ട്രേറ്ററായി നിയമിച്ചു. തിരുമേനി റോമിൽവച്ചു ദിവംഗതനായശേഷം പരിശുദ്ധ സിംഹാസനം ഇദ്ദേഹത്തെത്തന്നെയാണു് അഡ്മിനിസ്ട്രേറ്ററായി നിയമിച്ചതു്. ഈ ഭാരമേറിയ ചുമതല രൂപതാ ചരിത്രത്തിൽ സ്വർണ്ണ ലിപികളാൽ രേഖപ്പെടുത്തി വയ്ക്കുത്തക്കവിധം നിർവഹിച്ചിട്ടുണ്ടെന്നുള്ളത് തലസ്ഥാനമൊഴിഞ്ഞപ്പോൾ രൂപതയിലെ വൈദികരും അൽമായരും ചേർന്നു മംഗളപത്രത്തിൽനിന്നു വിശദമാകുന്നതാണു്. തൻറെ ചുരുങ്ങിയ കാലത്തെ ഭരണത്തിനിടയിൽ വിശുദ്ധ കുർബാനയുടെ നാല്പതുമണി ആരാധന രൂപതയിലെ അന്നത്തെ ഫൊറോനാപ്പള്ളികളിൽ നടപ്പാക്കിയതും, സെൻറ് ബർക്കുമാൻസ് കോളേജ് ഒന്നാം ഗ്രേഡ് കോളേജായി ഉയർത്തിയതും, ജേക്കബ് അച്ചൻ തന്നെ. ആദ്യ കോളേജ് കെട്ടിടത്തിൻറെ പണി പൂർത്തിയാക്കി പുതിയ കെട്ടിടത്തിൻറെ പണി നടത്തിത്തുടങ്ങിയതും, കാളാശേരിൽ മാർ ജെയിംസ് മെത്രാനച്ചൻ തിരുമനസ്സിലെ മെത്രാഭിഷേകം അതിവിപുലമായ തോതിൽ ആറിൽപരം മെത്രാന്മാരുടെയും തിരുവിതാംകൂർ ദിവാൻജി മുതലായ ബഹുമാനൃാതിഥികളുടെയും, അഞ്ഞൂറോളം വൈദികരുടെയും സാന്നിദ്ധ്യത്തിൽ നടത്തിയതും മറക്കാനോ മറയ്ക്കാനോ പാടുള്ളതല്ല. തീക്കോയിൽ, കരിമ്പനക്കുളം മുതലായ ഒൻപതോളം പള്ളികളും, മുണ്ടാങ്ങൽ, വാകക്കാടു മുതലായ മഠങ്ങളും ഇദ്ദേഹത്തിൻറെ ഭരണകാലത്തു സ്ഥാപിച്ചിട്ടുള്ളതത്രെ.</p>
+
+                    <p>ഇൻഡ്യയുടെ ഡെലിഗേറ്റു് അപ്പസ്തോലിക്കായായിരുന്ന എഡ്വർഡ് മൂണി തിരുമനസ്സുകൊണ്ടു് ഒദ്യോഗിക സന്ദർശനം നടത്തി മോൺ: ജേക്കബ് അവർകളുടെ പ്രവർത്തനങ്ങളിൽ സംതൃപ്തി പ്രകടിപ്പിച്ചു. തിരുവിതാംകൂറിലെ പൊളിററിക്കൽ ഏജൻറായിരുന്ന D.W.E. കോട്ടൻ C.I.E.,I.C.S. ഇദ്ദേഹത്തിൻറെ ആഥിത്യം സ്വീകരിച്ച് അഭിനന്ദിച്ചിട്ടുണ്ടു്. എറണാകുളം മെത്രാപ്പോലീത്താ തിരുമേനിയും, കോട്ടയം മെത്രാനച്ചൻ തിരുമനസ്സുകൊണ്ടും സന്ദർശനം നടത്തി ഇദ്ദേഹത്തിന്റെ ഭരണ കുശലതയെ പ്രശംസിച്ചിട്ടുള്ളത് സ്മരണീയമത്രെ. 1935 - ൽ കാളാശേരിൽ മാർ ജെയിംസ് മെത്രാനച്ചൻ തിരുമനസ്സുകൊണ്ടു് റോമിലേക്കു പുറപ്പെട്ട അവസരത്തിൽ ഇദ്ദേഹത്തെ രൂപതയുടെ അഡ്മിനിസ്ട്രേറ്ററായി നിയമിക്കുകയും, പൂർവ്വൽ വൈദദ്ധ്യത്തോടുകൂടി തിരുമനസ്സു തിരിച്ചെത്തുന്നതുവരെ ഇദ്ദേഹം ഭരണം നടത്തുകയും ചെയ്തു. തിരുമനസ്സുകൊണ്ടു് ഇദ്ദേഹത്തോടുള്ള സ്നേഹത്താൽ പ്രേരിതനായി ഇദ്ദേഹത്തിൻറെ ഗുരുപ്പട്ട സുവർണ്ണ ജൂബിലി ചങ്ങനാശേരിയിൽ വച്ചു് ആഘോഷിക്കുന്നതിനു നിശ്ചയിച്ചു. ഈ വിവരം തിരുമേനിയുടെ 64-ാംനമ്പർ പരസ്യ കല്പനവഴിയായി തൻറെ അജണത്തെ അറിയിക്കുകയും ചെയ്തു. തിരുമനസ്സിലെ പ്രത്യേക മേൽനോട്ടത്തിൽ ഒരു കമ്മറ്റി രൂപീകരിച്ചു. 1939 ഏപ്രിൽ 11-ാം തീയതി (ജൂബിലി ദിനത്തിൽ) തിരുമേനി കത്തീഡ്രൽ പള്ളിയിൽ എഴുന്നെള്ളി പൊൻറിഫിക്കൽ കുർബ്ബാന നടത്തി. ജൂബിലേറിയൻറെ പ്രധാന കാർമ്മികത്വത്തിൽ വി. കുർബ്ബാന പരസ്യമായി എഴുന്നെള്ളിച്ചുവച്ചു് &ldquo;ലാൿ ആലാഹാ&rdquo; എന്ന സ്തോത്രഗീതം പാടി വിശുദ്ധ കുർബ്ബാനയുടെ ആശീർവാദവും തിരുമേനിതന്നെ നടത്തി.</p>
+
+                    <p>ഉച്ചകഴിഞ്ഞു് സെൻറ് ബർക്കുമാൻസ് കോളേജ് ഹാളിൽവച്ചു് തിരുമേനിയുടെയും, വിജയപുരം മെത്രാനച്ചൻ തിരുമനസ്സിൻറെയും, മഹനീയ സാന്നിദ്ധ്യത്തിലും, കോട്ടയം മെത്രാനച്ചൻ തിരുമനസ്സിലെ അദ്ധ്യക്ഷതയിലും, ഒരു അനുമോദന യോഗം നടത്തി; ജൂബിലിയേറിയനെ അനുമോദിക്കയും പരിശുദ്ധ സിംഹാസനത്തിൽനിന്നും ജൂബിലേറിയനു് കല്പിച്ചു നൽകിയിരുന്ന &ldquo;പ്രോ എക്ലേസിയാ എത്തു് ഫോൻറി ഫീച്ചെ&rdquo; എന്ന കീർത്തി മുദ്ര നൽകുകയും ചെയ്തു. ജൂബിലേറിയൻ ഒരു എണ്ണഛായാപടം കോളേജിൽ സ്ഥാപിച്ചു. പ്രസ്തുത യോഗത്തിൽ രൂപതയിലെ വൈദികരിൽ ഭൂരിഭാഗവും ഇടവക പ്രതിനിധികളും, പ്രമുഖന്മാരായ അനേകം പേരും, പല ഗവ: ഉദ്യാഗസ്ഥന്മാരും, ഇതര രൂപതാ പ്രതിനിധികളും ഉൾപ്പെടുന്ന ഒരു വൻപിച്ച ജനാവലി സംബന്ധിച്ചിരുന്നു. രൂപതയിലെ വൈദികരുടെയും ജനങ്ങളുടെയും വകയായുള്ള മംഗളപത്ര സമർപ്പണവും, രൂപതയിലെ വൈദികർ സംഭാവന ചെയ്തിരുന്ന ഒരു പണക്കിഴിയും ജുബിലേറിയനു നൽകി. അനുമോദന പ്രസംഗങ്ങൾക്കു് ജൂബിലേറിയൻ സമുചിതമായ മറുപടി നൽകി. അദ്ദേഹത്തിനു കൊടുത്ത പണക്കിഴി ജൂബിലേറിയൻറെ സ്മാരക നിധിയായി സെൻറ് ബർക്കുമാൻസ് കോളേജിലെ ഇൻറർമീഡിയേറ്റ് ക്ലാസിൽനിന്നും മതാദ്ധ്യയന വിഷയത്തിൽ പ്രഥമസ്ഥാനത്തിനർഹനാവുന്ന വിദ്യാർത്ഥിക്കു് സ്കോളർഷിപ്പ് നല്കുന്നതിനായി കോളേജ് അധികൃതരെ ഏല്പിച്ചു.</p>
+
+                    <p>പ്രസ്തുത ജൂബിലി ആഘോഷം നവപൂജാർപ്പണ സ്ഥലമായ ചെത്തിപ്പുഴ കൊവേന്തയിൽവച്ചു് ജൂബിലേറിയൻ സാന്നിദ്ധ്യത്തിൽ ഏപ്രിൽ 13-ാം തീയതി പ്രസ്തുത ആശ്രമവാസികൾ കൊണ്ടാടി. 1940 കന്നി 22-ാം തീയതി കാഞ്ഞിരപ്പള്ളി ഇടവകക്കാർ അച്ചൻറെ ജൂബിലി ആഘോഷിക്കുകയുണ്ടായി. തത്സംബന്ധമായി നടത്തിയ യോഗത്തിൽ നി.വ. ദിവ്യശ്രീ. മാർ ഇവാനിയോസ് മെത്രാപ്പോലീത്താ തിരുമനസ്സുകൊണ്ടാണു് അധ്യക്ഷപദം അലങ്കരിച്ചിരുന്നത് എന്നത് പ്രത്യേകം പ്രസ്താവ്യമത്രെ.</p>
+
+                    <p>ദൈവമഹത്വ വർദ്ധനവിനുള്ള പ്രധാന മാർഗ്ഗം ദേവാലയ സ്ഥാപനമാണെന്നുള്ള തത്വം ഗ്രഹിച്ചിരുന്ന നമ്മുടെ കഥാപുരുഷൻ, പുളിക്കൽകവല, (14-ാംമൈൽ) ഉപ്പുതറയിലും ഓരോ പള്ളികൾ സ്ഥാപിച്ചു് രൂപതയിലേക്കുവിട്ടുകൊടുത്തു. കോട്ടയം താഴത്തങ്ങാടിയിലുള്ള സെൻറു് തോമസ് പള്ളി പുതുക്കി മനോഹരമായി പണിതീർപ്പിച്ചു. സെൻറ് ബർക്കുമാൻസ് കോളേജിനോടനുബന്ധിച്ചു് പരിഷ്കൃത രീതിയിൽ ക്രൈസ്റ്റ് കിംഗ്സ് ചാപ്പൽ എന്ന പേരിൽ ഒരു ചാപ്പലും, കോളേജ് ആവശ്യാർത്ഥം ഒരുമീററിംഗ് ഹാളും ഇദ്ദേഹം പണിയിച്ചു കൊടുത്തിട്ടുണ്ടു്. കാഞ്ഞിരപ്പള്ളി മഠംവകയായി ഒരു ചാപ്പൽ പണി കഴിപ്പിച്ചതും മോൺസിഞ്ഞോർ തന്നെ. ഈവക ചെലവുകൾക്കായി ഒരു നല്ല തുക ചെലവു ചെയ്തിട്ടുള്ളതു കൂടാതെ ആശ്രിതന്മാർക്കും മറ്റും ധാരാളം ധനസഹായം ചെയ്തു കൊടുത്തിട്ടുള്ളതും വിസ്മരിക്കാവതല്ല. ഇപ്രകാരമെല്ലാം പൊതുജനപ്രീതനും, അനാഡംബരനും, അനഹങ്കാരിയും, സർവ്വോപരി ഈശ്വരഭക്തനുമായിരുന്നു ഇദ്ദേഹം. വയോവൃദ്ധനെങ്കിലും യുവസഹജമായ ചൈതന്യത്തോടു കൂടി കൃത്യനിഷ്ഠകൾ യാതൊരു വ്യത്യാസവും വരുത്താതെ ജീവിതം നയിച്ചിരുന്ന ഇദ്ദേഹം, സകലർക്കും വിശിഷ്യാ കല്ലറയ്ക്കൽ കുടുംബാംഗങ്ങൾക്കും ഒരു മാതൃകാപുരുഷനായിരുന്നു. ഇദ്ദേഹം തൻറെ ഇടവകയായ കാഞ്ഞിരപ്പള്ളി പള്ളിമേടയിൽ വിശ്രമിച്ചുവരവെ വാർദ്ധക്യസഹജമായ അസുഖം വർദ്ധിച്ചു. ഇതേത്തുടർന്നു് 1956 മാർച്ച് 4-ാം തീയതി ഈ വന്ദ്യപുരുഷൻ തൻറെ 93-ാമത്തെ വയസ്സിൽ ഈ ലോകത്തോടു യാത്രപറഞ്ഞു. രണ്ടുദിവസത്തിനുശേഷം അനേകം വൈദീക മേലദ്ധ്യക്ഷന്മാരുടെയും, വൈദീകരുടെയും കന്യാസ്ത്രീകളുടെയും, ബന്ധുമിത്രാദികളുടെയും, വൻപിച്ച ഒരു ജനാവലിയുടെയും സാന്നിദ്ധ്യത്തിൽ, നഗരി കാണിക്കൽ ചടങ്ങിനുശേഷം, കാഞ്ഞിരപ്പള്ളി പള്ളിയകത്തു് അൾത്താരയ്കു സമീപം പ്രതേൃകം തയാറാക്കിയിരുന്ന കല്ലറയിൽ മൃതദേഹം സംസ്കരിക്കുകയുണ്ടായി.</p>
+                </div>
+            </section>
+
+            <div class="ornament-divider" aria-hidden="true">
+                <span>&#10022;</span>
+            </div>
+
+            <!-- English Translation -->
+            <section id="english-translation" class="history-section english-section" lang="en">
+                <div class="section-heading">
+                    <h3>Monsignor Jacob Kallarackal &mdash; English Translation</h3>
+                </div>
+
+                <div class="prose">
+                    <p>Chackochan (Jacob), the second son of fifth-generation Mathai&mdash;who resided at the aforementioned Kollamkulam house&mdash;and a member of the sixth generation, lost his mother in early childhood and therefore grew up under the affectionate care of his father, grandmother, and other elders. Among all the sixth-generation members of the Kallarackal family, he attained preeminence both in longevity and in ecclesiastical honors. Accordingly, knowing the details of his life will prove deeply valuable to future generations, and the chronicle of this eminent priest is set forth below.</p>
+
+                    <p>This historic figure was born on June 23, 1863. Through his boyhood schooling in local institutions, he acquired a thorough mastery of both his mother tongue (Malayalam) and Tamil. At the age of 14, he expressed his desire to become a priest, and in May 1877, to fulfill that vocation, he joined the Puthenpally Seminary in Varapuzha. In addition to Latin and Syriac, he also studied English and Italian, achieving distinguished success in philosophy and theology. While he had received only the six orders (prior to priestly ordination), His Excellency Bishop Lavigne appointed him Professor of Latin at the Vazhakulam Seminary&mdash;a clear testament to his exceptional proficiency in that language. On March 16, 1893, he received priestly ordination from Bishop Lavigne at the Mannanam Monastery Church, and on April 23, he celebrated his First Holy Mass at the Chethipuzha Monastery Chapel in the august presence of His Excellency the Bishop.</p>
+
+                    <p>Thereafter, he was appointed Vicar of Kumbalam Church. He administered that parish with great success for four and a half years, earning wholehearted praise from both ecclesiastical superiors and parishioners. Later, in 1895, he was appointed Vicar of the extensive Pallipuram Forane Church. Working with single-minded devotion for the spiritual welfare of the faithful, he became deeply beloved by his parishioners. During this period, overcoming adverse circumstances, he successfully organized the solemn reception for His Excellency Mar Louis Pazheparambil upon his appointment as the first Vicar Apostolic of the newly established Vicariate of Ernakulam. From Pallipuram he was transferred to Njarackal Church, where he served admirably for about four and a half years, and subsequently for about eight years at Kudavechoor Church, winning the love and esteem of both his parishioners and followers of other faiths.</p>
+
+                    <h4 class="sub-heading">To the Vicariate (Diocese) of Changanassery</h4>
+
+                    <p>In 1911, the saintly Bishop Mar Thomas Kurialacherry, consecrated as the first Bishop of the Vicariate of Changanassery, appointed him Consultor in diocesan administration. In 1912, he was appointed Secretary to His Excellency and Diocesan Financial Superintendent (Procurator). Pleased with the competence and skill he displayed in these demanding offices, the Bishop elevated him in 1919 to the rank of &ldquo;Vicar General,&rdquo; together with the offices of Vicar of the Cathedral Church and President of the Parel Immaculate Conception Jubilee Memorial Chapel. In recognition of his distinguished services, His Holiness Pope Benedict XV conferred upon him in 1921 the high dignity of &ldquo;Domestic Prelate&rdquo; (Monsignor). The ceremonies of his investiture were attended by the ecclesiastical prelates of the Vicariates of Changanassery and Kottayam, a large number of priests, prominent leaders of the community, and several high government officials. Subsequently, in 1924, the Silver Jubilee of Bishop Mar Thomas Kurialacherry&rsquo;s priestly ordination was celebrated on a scale of splendor unmatched anywhere else in India, and as a memorial to that jubilee, an endowment exceeding 24,000 rupees was established for the propagation of the faith&mdash;achievements that were truly the fruit of Monsignor&rsquo;s tireless efforts. Nor should it be forgotten that for many years he rendered exemplary service in managing educational institutions including St. Berchmans College, St. Berchmans High School, St. Joseph&rsquo;s Girls&rsquo; High School, and the Training School.</p>
+
+                    <p>When Bishop Kurialacherry departed for the Eternal City of Rome on March 8, 1925, he appointed Fr. Jacob as Administrator of the diocese. Following His Excellency&rsquo;s passing in Rome, the Holy See itself appointed him Administrator. That he discharged this heavy responsibility in a manner worthy of being inscribed in letters of gold in the annals of the diocese is evident from the joint felicitation address presented by the clergy and laity when he stepped down from office. During his brief tenure as Administrator, it was Fr. Jacob who introduced the Forty Hours&rsquo; Eucharistic Adoration across all the Forane churches of the diocese at the time and elevated St. Berchmans College to a First-Grade College. Nor can his completion of the first college building and commencement of the new college building ever be forgotten or overlooked, nor the grand episcopal consecration of Mar James Kalacherry, conducted on an expansive scale in the presence of more than six bishops, distinguished guests including the Dewan of Travancore, and around five hundred priests. Around nine churches, including Teekoy and Karimbanakkulam, and convents such as Mundangal and Vakakkadu were also established during his administration.</p>
+
+                    <p>His Excellency Archbishop Edward Mooney, the Apostolic Delegate to India, paid an official visit and expressed his deep satisfaction with Monsignor Jacob&rsquo;s work. D.W.E. Cotton, C.I.E., I.C.S., the Political Agent in Travancore, accepted his hospitality and commended him. It is also memorable that the Metropolitan of Ernakulam and the Bishop of Kottayam visited him and praised his administrative acumen. When Bishop Mar James Kalacherry departed for Rome in 1935, he again appointed him Administrator of the diocese, and he governed the diocese with his customary skill until His Excellency&rsquo;s return. Moved by affection for him, His Excellency decided to celebrate the Golden Jubilee of his priestly ordination at Changanassery and announced this to his flock through Circular Letter No. 64. A committee was formed under His Excellency&rsquo;s personal supervision. On April 11, 1939 (the Jubilee Day), His Excellency proceeded to the Cathedral Church and offered a Pontifical Mass. With the jubilarian as principal celebrant, the Blessed Sacrament was solemnly exposed, the hymn of praise <em>&ldquo;Lak Alaha&rdquo;</em> was sung, and His Excellency himself imparted the Eucharistic Benediction.</p>
+
+                    <p>In the afternoon, a felicitation meeting was held in the St. Berchmans College Hall in the august presence of His Excellency the Bishop of Changanassery and the Bishop of Vijayapuram, presided over by the Bishop of Kottayam. The jubilarian was felicitated and presented with the papal decoration <em>&ldquo;Pro Ecclesia et Pontifice&rdquo;</em> conferred upon him by the Holy See. An oil portrait of the jubilarian was unveiled and installed at the college. A vast gathering attended the meeting, comprising the majority of the diocesan clergy, parish representatives, numerous eminent citizens, government officials, and delegates from other dioceses. Felicitation addresses from the clergy and faithful of the diocese, along with a purse contributed by the diocesan priests, were presented to the jubilarian. After delivering a fitting reply to the speeches of felicitation, he entrusted the purse to the college authorities as a memorial fund to award a scholarship to the student securing first place in Religious Studies in the Intermediate class at St. Berchmans College.</p>
+
+                    <p>The jubilee was also celebrated on April 13 in the presence of the jubilarian by the members of the Chethipuzha Convent, the place where he had offered his First Holy Mass. On Kanni 22, 1940, the parishioners of Kanjirapally celebrated Fr. Jacob&rsquo;s jubilee, and it is especially noteworthy that His Grace Archbishop Mar Ivanios graced the occasion as President of the meeting.</p>
+
+                    <p>Convinced of the principle that building churches is a foremost means of advancing the glory of God, our venerable subject established churches at Pulikkalkavala (14th Mile) and Upputhara and handed them over to the diocese. He renovated and beautifully rebuilt St. Thomas Church at Thazhathangady in Kottayam. Attached to St. Berchmans College, he built in modern style a chapel named Christ the King Chapel (Christ King&rsquo;s Chapel) as well as a meeting hall for the college&rsquo;s needs. It was also Monsignor who built a chapel for the Kanjirapally Convent. Besides spending substantial sums on these noble works, he generously extended financial assistance to dependents and others in need. Thus, he was universally beloved, unostentatious, humble, and above all deeply devoted to God. Even in advanced old age, he lived with youthful vitality and unwavering punctuality, serving as a model to all&mdash;and especially to the members of the Kallarackal family. While resting at the presbytery of his home parish in Kanjirapally, age-related ailments worsened, and on March 4, 1956, this venerable prelate departed this world at the age of 93. Two days later, in the presence of numerous ecclesiastical prelates, priests, religious sisters, relatives, friends, and a vast concourse of people, following the solemn funeral procession through the town (<em>nagarikaanikkal</em>), his mortal remains were laid to rest in a specially prepared tomb near the altar inside Kanjirapally Church.</p>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Kallarackal Heritage Family Archive &bull; Kanjirapally</span>
+                <div class="footer-links">
+                    <a href="Kollamkulam_Kunjuvarkey_Mathai.html" class="footer-link">&larr; 5th Generation (Kollamkulam KunjuVarkey Mathai)</a>
+                    <a href="KallarackalHeritageTree.html" class="footer-link">Return to Heritage Family Tree</a>
+                </div>
+            </footer>
+
+        </article>
     </main>
+
+    <script>
+        let currentFontSize = 16.5;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            document.documentElement.style.setProperty('--prose-size', currentFontSize + 'px');
+        }
+    </script>
+
 </body>
 </html>
