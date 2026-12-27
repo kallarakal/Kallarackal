@@ -86,10 +86,10 @@
         overflow: auto;
         padding: 10px 5px 30px;
         display: flex;
-        justify-content: center;
     }
     .tree-container {
         display: block;
+        flex-shrink: 0;
         margin: 0 auto;
         transform-origin: top center;
         transition: transform 0.2s ease;
@@ -317,9 +317,7 @@
             applyZoom();
         }
         window.addEventListener('DOMContentLoaded', () => {
-            if (window.innerWidth < 1110) {
-                fitWidth();
-            }
+            resetZoom();
         });
     </script>
 
